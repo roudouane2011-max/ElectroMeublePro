@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">إلكتروموبيليا موبايل</string>
+    <string name="login_title">إلكتروموبيليا برو</string>
+    <string name="login_subtitle">تطبيق الجرد والخدمات اللوجستية</string>
+    <string name="server_url">عنوان الخادم (Server URL)</string>
+    <string name="store_id">معرف المتجر (Store ID)</string>
+    <string name="username">اسم المستخدم</string>
+    <string name="password">كلمة المرور</string>
+    <string name="btn_login">تسجيل الدخول</string>
+    <string name="logging_in">جارٍ الاتصال بالخادم...</string>
+    <string name="logout">تسجيل الخروج</string>
+
+    <string name="nav_scanner">الماسح</string>
+    <string name="nav_inventory">المخزون</string>
+    <string name="nav_delivery">التوصيل</string>
+    <string name="nav_sales">بيع سريع</string>
+    <string name="nav_sync">المزامنة</string>
+
+    <string name="scan_instruction">امسح الباركود أو الرقم التسلسلي للجهاز</string>
+    <string name="search_barcode_hint">أدخل الباركود أو الرمز يدوياً</string>
+    <string name="stock_available">المتوفر في المخزن</string>
+    <string name="stock_reserved">المحجوز</string>
+    <string name="price">السعر</string>
+    <string name="category">الفئة</string>
+    <string name="sku">رمز الصنف (SKU)</string>
+    <string name="barcode">الباركود</string>
+    <string name="adjust_stock">تعديل المخزون</string>
+
+    <string name="deliveries_title">مهام التوصيل واللوجستيات</string>
+    <string name="status_scheduled">مجدولة</string>
+    <string name="status_in_transit">في الطريق للعميل</string>
+    <string name="status_delivered">تم التسليم بنجاح</string>
+    <string name="status_failed">تعذر التسليم</string>
+    <string name="call_customer">اتصال بالعميل</string>
+    <string name="confirm_delivery">تأكيد التسليم</string>
+    <string name="recipient_name">اسم المستلم</string>
+    <string name="delivery_notes">ملاحظات التوصيل</string>
+
+    <string name="sync_title">محرك المزامنة غير المتصلة</string>
+    <string name="sync_status_online">متصل بالخادم المحلي (Online)</string>
+    <string name="sync_status_offline">وضع غير متصل بالشبكة (Offline)</string>
+    <string name="pending_sync_items">العمليات المحلية المعلقة: %d</string>
+    <string name="btn_sync_now">مزامنة فورية الآن</string>
+    <string name="syncing_data">جارٍ مزامنة البيانات مع الخادم...</string>
+
+    <string name="sales_title">نقطة بيع ميدانية سريعة</string>
+    <string name="cart_empty">السلة فارغة. قم بمسح المنتجات للإضافة.</string>
+    <string name="total_amount">الإجمالي</string>
+    <string name="btn_checkout">إتمام البيع</string>
+    <string name="sale_success">تم تسجيل عملية البيع بنجاح!</string>
+</resources>

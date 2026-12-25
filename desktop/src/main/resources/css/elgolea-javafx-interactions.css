@@ -1,0 +1,23 @@
+/* EL GOLEA DEV — JavaFX Interaction Layer */
+.nav-btn, .button, .kpi-card-dev, .card-dev, .panel, .table-row-cell, .badge-pill {
+    -fx-cursor: hand;
+}
+.nav-btn, .button, .kpi-card-dev, .card-dev, .panel, .table-row-cell, .badge-pill {
+    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.00), 0, 0, 0, 0);
+}
+.nav-btn:hover, .button:hover, .badge-pill:hover {
+    -fx-translate-y: -1px;
+    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.18), 8, 0.2, 0, 2);
+}
+.kpi-card-dev:hover, .card-dev:hover, .panel:hover {
+    -fx-translate-y: -2px;
+    -fx-border-color: #93B4FF;
+    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.14), 14, 0.2, 0, 3);
+}
+.table-row-cell:hover {
+    -fx-background-color: #F0F5FF;
+    -fx-border-color: #C7D8FF;
+}
+.table-row-cell:filled:selected {
+    -fx-background-color: #E8F0FF;
+}

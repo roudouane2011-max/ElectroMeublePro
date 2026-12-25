@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.electrofurniture.desktop.ui.credit.CreditInstallmentsController"
+      spacing="16" VBox.vgrow="ALWAYS" style="-fx-background-color: transparent;">
+
+    <!-- 1. Six Financial KPI Cards (Section 23) -->
+    <HBox spacing="14" alignment="CENTER">
+
+        <!-- Active Contracts -->
+        <VBox fx:id="cardActiveContracts" styleClass="kpi-card" spacing="4" HBox.hgrow="ALWAYS" style="-fx-cursor: hand;" onMouseClicked="#filterActive">
+            <Label text="العقود النشطة" styleClass="kpi-title"/>
+            <HBox alignment="BASELINE_LEFT" spacing="6">
+                <Label fx:id="lblActiveCount" text="0" styleClass="kpi-value"/>
+                <Label text="عقد" styleClass="kpi-currency"/>
+            </HBox>
+        </VBox>
+
+        <!-- Outstanding Balance -->
+        <VBox fx:id="cardOutstanding" styleClass="kpi-card" spacing="4" HBox.hgrow="ALWAYS" style="-fx-cursor: hand;" onMouseClicked="#filterAll">
+            <Label text="إجمالي الديون المستحقة" styleClass="kpi-title"/>
+            <HBox alignment="BASELINE_LEFT" spacing="6">
+                <Label fx:id="lblOutstandingBalance" text="0.00" styleClass="kpi-value" style="-fx-text-fill: #1E6BFF;"/>
+                <Label text="د.ج" styleClass="kpi-currency"/>
+            </HBox>
+        </VBox>
+
+        <!-- Due Today -->
+        <VBox fx:id="cardDueToday" styleClass="kpi-card" spacing="4" HBox.hgrow="ALWAYS" style="-fx-cursor: hand;" onMouseClicked="#filterDueToday">
+            <Label text="أقساط تستحق اليوم" styleClass="kpi-title"/>
+            <HBox alignment="BASELINE_LEFT" spacing="6">
+                <Label fx:id="lblDueTodayCount" text="0" styleClass="kpi-value" style="-fx-text-fill: #0284C7;"/>
+                <Label text="قسط" styleClass="kpi-currency"/>
+            </HBox>
+        </VBox>
+
+        <!-- Due This Week -->
+        <VBox fx:id="cardDueThisWeek" styleClass="kpi-card" spacing="4" HBox.hgrow="ALWAYS" style="-fx-cursor: hand;" onMouseClicked="#filterDueWeek">
+            <Label text="أقساط هذا الأسبوع" styleClass="kpi-title"/>
+            <HBox alignment="BASELINE_LEFT" spacing="6">
+                <Label fx:id="lblDueThisWeekCount" text="0" styleClass="kpi-value"/>
+                <Label text="قسط" styleClass="kpi-currency"/>
+            </HBox>
+        </VBox>
+
+        <!-- Overdue -->
+        <VBox fx:id="cardOverdue" styleClass="kpi-card" spacing="4" HBox.hgrow="ALWAYS"
+              style="-fx-cursor: hand; -fx-background-color: #FEF2F2; -fx-border-color: #FECACA;" onMouseClicked="#filterOverdue">
+            <Label text="أقساط متأخرة الدفع" styleClass="kpi-title" style="-fx-text-fill: #DC2626; -fx-font-weight: bold;"/>
+            <HBox alignment="BASELINE_LEFT" spacing="6">
+                <Label fx:id="lblOverdueCount" text="0" styleClass="kpi-value" style="-fx-text-fill: #DC2626;"/>
+                <Label text="قسط متأخر" styleClass="kpi-currency" style="-fx-text-fill: #DC2626;"/>
+            </HBox>
+        </VBox>
+
+        <!-- Completed Contracts -->
+        <VBox fx:id="cardCompleted" styleClass="kpi-card" spacing="4" HBox.hgrow="ALWAYS" style="-fx-cursor: hand;" onMouseClicked="#filterCompleted">
+            <Label text="عقود مسددة بالكامل" styleClass="kpi-title"/>
+            <HBox alignment="BASELINE_LEFT" spacing="6">
+                <Label fx:id="lblCompletedCount" text="0" styleClass="kpi-value" style="-fx-text-fill: #10B981;"/>
+                <Label text="عقد" styleClass="kpi-currency"/>
+            </HBox>
+        </VBox>
+
+    </HBox>
+
+    <!-- 2. Main Content Card: Filter bar & Contracts Table -->
+    <VBox styleClass="baytkum-card" spacing="14" VBox.vgrow="ALWAYS"
+          style="-fx-background-color: white; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 16; -fx-border-color: #E8EEF5;">
+
+        <!-- Header Actions and Quick Filters -->
+        <HBox spacing="12" alignment="CENTER_LEFT">
+
+            <!-- Filter Buttons -->
+            <HBox spacing="6">
+                <Button fx:id="btnFilterAll" text="الكل" styleClass="tab-nav-btn, tab-nav-btn-active" onAction="#filterAll"/>
+                <Button fx:id="btnFilterActive" text="النشطة" styleClass="tab-nav-btn" onAction="#filterActive"/>
+                <Button fx:id="btnFilterOverdue" text="المتأخرة ⚠️" styleClass="tab-nav-btn" onAction="#filterOverdue"/>
+                <Button fx:id="btnFilterCompleted" text="المكتملة" styleClass="tab-nav-btn" onAction="#filterCompleted"/>
+            </HBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <!-- Search box -->
+            <HBox alignment="CENTER_RIGHT" spacing="6"
+                  style="-fx-background-color: #FFFFFF; -fx-border-color: #E2E8F0; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 6 12;">
+                <TextField fx:id="txtSearch" promptText="بحث برقم العقد، اسم العميل، أو الهاتف..."
+                           style="-fx-background-color: transparent; -fx-border-width: 0; -fx-pref-width: 250; -fx-font-size: 13px;"/>
+                <Label text="🔍" style="-fx-font-size: 13px; -fx-text-fill: #94A3B8;"/>
+            </HBox>
+
+            <Button text="📋 تدقيق CCP" onAction="#handleOpenCcpVerifications"
+                    style="-fx-background-color: #0284C7; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 14; -fx-background-radius: 8; -fx-cursor: hand;"/>
+            <Button text="🔔 التذكيرات" onAction="#handleOpenReminders"
+                    style="-fx-background-color: #F1F5F9; -fx-text-fill: #1E293B; -fx-font-weight: bold; -fx-padding: 8 12; -fx-background-radius: 8; -fx-cursor: hand;"/>
+            <Button text="📄 كشف حساب" onAction="#handleOpenCustomerStatement"
+                    style="-fx-background-color: #F1F5F9; -fx-text-fill: #1E293B; -fx-padding: 8 12; -fx-background-radius: 8; -fx-cursor: hand;"/>
+            <Button text="➕ عقد تقسيط جديد" styleClass="btn-primary-solid" onAction="#handleNewContract"
+                    style="-fx-background-color: #1E6BFF; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 16; -fx-background-radius: 8; -fx-cursor: hand;"/>
+            <Button text="🔄 تحديث" styleClass="action-btn-view" onAction="#loadContracts"
+                    style="-fx-background-color: #F1F5F9; -fx-text-fill: #475569; -fx-padding: 8 14; -fx-background-radius: 8; -fx-cursor: hand;"/>
+        </HBox>
+
+        <!-- Contracts Table -->
+        <TableView fx:id="tableContracts" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colActions" text="الإجراءات" prefWidth="250"/>
+                <TableColumn fx:id="colFilePct" text="الملف" prefWidth="80"/>
+                <TableColumn fx:id="colStatus" text="الحالة" prefWidth="120"/>
+                <TableColumn fx:id="colRemaining" text="المتبقي (دج)" prefWidth="120"/>
+                <TableColumn fx:id="colInstallmentAmount" text="القسط (دج)" prefWidth="110"/>
+                <TableColumn fx:id="colFinanced" text="الممول (دج)" prefWidth="110"/>
+                <TableColumn fx:id="colDownPayment" text="الدفعة الأولى" prefWidth="110"/>
+                <TableColumn fx:id="colInstallmentPrice" text="سعر التقسيط" prefWidth="120"/>
+                <TableColumn fx:id="colCustomer" text="العميل" prefWidth="180"/>
+                <TableColumn fx:id="colContractNumber" text="رقم العقد" prefWidth="140"/>
+            </columns>
+            <placeholder>
+                <Label text="لا توجد عقود تقسيط مسجلة حالياً"/>
+            </placeholder>
+        </TableView>
+
+    </VBox>
+
+</VBox>

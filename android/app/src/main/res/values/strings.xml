@@ -1,0 +1,51 @@
+<resources>
+    <string name="app_name">ElectroFurniture Mobile</string>
+    <string name="login_title">ElectroFurniture</string>
+    <string name="login_subtitle">Companion &amp; Logistics App</string>
+    <string name="server_url">Server URL</string>
+    <string name="store_id">Store ID (UUID)</string>
+    <string name="username">Username</string>
+    <string name="password">Password</string>
+    <string name="btn_login">Login</string>
+    <string name="logging_in">Connecting to server...</string>
+    <string name="logout">Logout</string>
+
+    <string name="nav_scanner">Scanner</string>
+    <string name="nav_inventory">Inventory</string>
+    <string name="nav_delivery">Deliveries</string>
+    <string name="nav_sales">New Sale</string>
+    <string name="nav_sync">Sync</string>
+
+    <string name="scan_instruction">Scan barcode or appliance serial number</string>
+    <string name="search_barcode_hint">Enter barcode or SKU manually</string>
+    <string name="stock_available">Available Stock</string>
+    <string name="stock_reserved">Reserved Stock</string>
+    <string name="price">Price</string>
+    <string name="category">Category</string>
+    <string name="sku">SKU</string>
+    <string name="barcode">Barcode</string>
+    <string name="adjust_stock">Adjust Stock</string>
+
+    <string name="deliveries_title">Deliveries &amp; Logistics</string>
+    <string name="status_scheduled">Scheduled</string>
+    <string name="status_in_transit">In Transit</string>
+    <string name="status_delivered">Delivered</string>
+    <string name="status_failed">Failed</string>
+    <string name="call_customer">Call Customer</string>
+    <string name="confirm_delivery">Confirm Delivery</string>
+    <string name="recipient_name">Recipient Name</string>
+    <string name="delivery_notes">Delivery Notes</string>
+
+    <string name="sync_title">Offline Sync Engine</string>
+    <string name="sync_status_online">Online (Server Connected)</string>
+    <string name="sync_status_offline">Offline Mode (Using Local Cache)</string>
+    <string name="pending_sync_items">Pending sync operations: %d</string>
+    <string name="btn_sync_now">Sync Now</string>
+    <string name="syncing_data">Synchronizing local data...</string>
+
+    <string name="sales_title">Mobile Point of Sale</string>
+    <string name="cart_empty">Cart is empty. Scan products to add.</string>
+    <string name="total_amount">Total</string>
+    <string name="btn_checkout">Complete Sale</string>
+    <string name="sale_success">Sale recorded successfully!</string>
+</resources>

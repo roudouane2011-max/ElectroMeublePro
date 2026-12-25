@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.electrofurniture.desktop.ui.orders.OrdersController"
+            style="-fx-background: transparent; -fx-background-color: transparent; -fx-border-width: 0;">
+    <content>
+        <VBox spacing="16" style="-fx-padding: 4 4 24 4;">
+
+            <!-- Top bar -->
+            <HBox spacing="14" alignment="CENTER_RIGHT">
+
+                <Button fx:id="btnExportCsv" text="📥 تصدير CSV" onAction="#exportCsv"
+                        styleClass="btn-primary-solid"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <!-- Filter chips -->
+                <HBox spacing="8" alignment="CENTER_RIGHT">
+                    <Button fx:id="btnFilterInstallment" text="💳 تقسيط" styleClass="filter-chip" onAction="#filterInstallment"/>
+                    <Button fx:id="btnFilterCredit" text="🔹 دين" styleClass="filter-chip" onAction="#filterCredit"/>
+                    <Button fx:id="btnFilterPaid" text="✅ مدفوع" styleClass="filter-chip" onAction="#filterPaid"/>
+                    <Button fx:id="btnFilterAll" text="⊞ الكل" styleClass="filter-chip-active" onAction="#filterAll"/>
+                </HBox>
+
+                <!-- Search -->
+                <HBox alignment="CENTER_RIGHT" spacing="6"
+                      style="-fx-background-color: #FFFFFF; -fx-border-color: #E2E8F0; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 6 12;">
+                    <TextField fx:id="txtSearch" promptText="ابحث برقم الفاتورة أو اسم العميل..."
+                               onAction="#handleSearch"
+                               style="-fx-background-color: transparent; -fx-border-width: 0; -fx-pref-width: 240; -fx-font-size: 13px;"/>
+                    <Label text="🔍" style="-fx-font-size: 13px; -fx-text-fill: #94A3B8;"/>
+                </HBox>
+
+            </HBox>
+
+            <!-- Sales Table Card -->
+            <VBox styleClass="baytkum-card" spacing="0"
+                  style="-fx-padding: 0; -fx-border-radius: 12; -fx-background-radius: 12; -fx-background-color: white;">
+
+                <!-- Header row -->
+                <HBox spacing="10" alignment="CENTER_RIGHT"
+                      style="-fx-padding: 12; -fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-width: 0 0 1 0; -fx-background-radius: 12 12 0 0;">
+                    <Label text="إجراءات"     style="-fx-font-weight: bold; -fx-text-fill: #64748B; -fx-pref-width: 100; -fx-alignment: center;"/>
+                    <Label text="التاريخ"       style="-fx-font-weight: bold; -fx-text-fill: #64748B; -fx-pref-width: 130; -fx-alignment: center-right;"/>
+                    <Label text="الحالة"        style="-fx-font-weight: bold; -fx-text-fill: #64748B; -fx-pref-width: 100; -fx-alignment: center;"/>
+                    <Label text="الإجمالي"      style="-fx-font-weight: bold; -fx-text-fill: #64748B; -fx-pref-width: 120; -fx-alignment: center-right;"/>
+                    <Label text="المتبقي"       style="-fx-font-weight: bold; -fx-text-fill: #64748B; -fx-pref-width: 120; -fx-alignment: center-right;"/>
+                    <Label text="المنتجات"      style="-fx-font-weight: bold; -fx-text-fill: #64748B; -fx-pref-width: 90; -fx-alignment: center-right;"/>
+                    <Label text="العميل"        style="-fx-font-weight: bold; -fx-text-fill: #64748B; -fx-pref-width: 150; -fx-alignment: center-right;"/>
+                    <Label text="رقم الفاتورة"  style="-fx-font-weight: bold; -fx-text-fill: #64748B; -fx-pref-width: 150; -fx-alignment: center-right;"/>
+                </HBox>
+
+                <!-- Dynamic rows -->
+                <VBox fx:id="ordersTableContainer" spacing="0"/>
+
+                <!-- Footer -->
+                <HBox alignment="CENTER_RIGHT" spacing="10"
+                      style="-fx-padding: 12; -fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-width: 1 0 0 0; -fx-background-radius: 0 0 12 12;">
+                    <Label fx:id="lblSummary" text="—"
+                           style="-fx-font-size: 12px; -fx-text-fill: #64748B; -fx-font-weight: bold;"/>
+                </HBox>
+
+            </VBox>
+
+        </VBox>
+    </content>
+</ScrollPane>

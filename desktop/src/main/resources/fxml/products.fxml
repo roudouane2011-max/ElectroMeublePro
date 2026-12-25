@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.electrofurniture.desktop.ui.catalog.ProductListController"
+      styleClass="glass-panel" spacing="14" VBox.vgrow="ALWAYS">
+
+    <!-- Header Actions -->
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Label text="%nav.products" styleClass="title-large" style="-fx-text-fill: -color-primary;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <TextField fx:id="txtSearch" promptText="بحث بالاسم، الباركود أو SKU..." prefWidth="240"/>
+        <Button fx:id="btnToggleOffers" text="🔥 العروض والتخفيضات" styleClass="btn-outline" onAction="#handleToggleOffersFilter"/>
+        <Button text="➕ إضافة منتج جديد" styleClass="btn-primary" onAction="#handleAddNewProduct"/>
+        <Button text="🔄 تحديث" styleClass="btn-outline" onAction="#loadProducts"/>
+    </HBox>
+
+    <!-- Products Table -->
+    <TableView fx:id="tableProducts" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colSku" text="SKU" prefWidth="120"/>
+            <TableColumn fx:id="colBarcode" text="الباركود" prefWidth="120"/>
+            <TableColumn fx:id="colName" text="اسم المنتج" prefWidth="220"/>
+            <TableColumn fx:id="colType" text="النوع" prefWidth="100"/>
+            <TableColumn fx:id="colCost" text="سعر الشراء" prefWidth="105"/>
+            <TableColumn fx:id="colRetail" text="سعر البيع" prefWidth="105"/>
+            <TableColumn fx:id="colDiscount" text="سعر العرض 🔥" prefWidth="135"/>
+            <TableColumn fx:id="colWarranty" text="الضمان (أشهر)" prefWidth="95"/>
+            <TableColumn fx:id="colHasSerial" text="رقم تسلسلي" prefWidth="90"/>
+        </columns>
+                    <placeholder>
+                    <Label text="%common.emptyTable"/>
+                </placeholder>
+            </TableView>
+
+</VBox>

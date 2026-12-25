@@ -1,0 +1,93 @@
+/* ============================================================
+   بيتكم للأثاث والأجهزة الكهربائية — Light Theme Palette
+   ============================================================ */
+
+.root {
+    -color-bg: #F4F7FC;               /* Clean soft grayish-blue background */
+    -color-bg-panel: #FFFFFF;         /* Pure white */
+    -color-bg-card: #FFFFFF;          /* Pure white card */
+    -color-bg-hover: #F8FAFC;         /* Very subtle slate hover */
+    -color-border: #E8EEF5;           /* Light soft border */
+    -color-border-subtle: #F1F5F9;
+
+    -color-primary: #1E6BFF;          /* Baytkum vibrant royal blue */
+    -color-primary-hover: #1557DB;    /* Darker blue hover */
+    -color-primary-light: #EFF6FF;    /* Light blue tint */
+    -color-primary-border: #BFDBFE;
+
+    -color-success: #10B981;          /* Green */
+    -color-success-bg: #DCFCE7;       /* Soft green pill */
+    -color-warning: #0284C7;          /* Soft sky blue (replaces yellow/gold) */
+    -color-warning-bg: #E0F2FE;       /* Soft sky blue pill */
+    -color-danger: #EF4444;           /* Red */
+    -color-danger-bg: #FEE2E2;        /* Soft red pill */
+    -color-info: #0284C7;             /* Sky blue */
+    -color-info-bg: #E0F2FE;          /* Soft sky blue pill */
+
+    -color-text: #1E293B;             /* Slate 800 deep navy text */
+    -color-text-secondary: #64748B;   /* Slate 500 secondary text */
+    -color-text-muted: #94A3B8;       /* Slate 400 muted text */
+
+    -fx-base: #F4F7FC;
+    -fx-background: #F4F7FC;
+    -fx-control-inner-background: #FFFFFF;
+}
+
+.main-container {
+    -fx-background-color: -color-bg;
+}
+
+.table-view {
+    -fx-background-color: #ffffff;
+}
+
+.table-view .column-header {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: transparent transparent #e2e8f0 transparent;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: -color-text-secondary;
+    -fx-font-weight: bold;
+}
+
+.table-view .table-cell {
+    -fx-text-fill: -color-text;
+}
+
+.table-row-cell {
+    -fx-background-color: #ffffff;
+    -fx-text-fill: -color-text;
+    -fx-border-color: transparent transparent #f1f5f9 transparent;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #f8fafc;
+}
+
+.table-row-cell:filled:hover {
+    -fx-background-color: #e2e8f0;
+}
+
+.table-row-cell:filled:hover .table-cell {
+    -fx-text-fill: #0f172a;
+}
+
+.table-row-cell:filled:selected,
+.table-row-cell:filled:focused:selected {
+    -fx-background-color: #dbeafe;
+}
+
+.table-row-cell:filled:selected .table-cell,
+.table-row-cell:filled:focused:selected .table-cell {
+    -fx-text-fill: #1e3a8a;
+    -fx-font-weight: 600;
+}
+
+.table-row-cell:filled:selected:hover {
+    -fx-background-color: #bfdbfe;
+}
+
+.table-row-cell:filled:selected:hover .table-cell {
+    -fx-text-fill: #1e3a8a;
+}

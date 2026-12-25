@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.electrofurniture.desktop.ui.pos.CheckoutDialogController"
+      styleClass="main-container" spacing="16" prefWidth="480" style="-fx-padding: 24;">
+
+    <!-- Title -->
+    <VBox spacing="4" alignment="CENTER">
+        <Label text="%checkout.title" styleClass="title-large" style="-fx-text-fill: -color-primary;"/>
+        <Label fx:id="lblCustomerName" text="الزبون: زبون عابر" styleClass="subtitle"/>
+    </VBox>
+
+    <Separator/>
+
+    <!-- Grand Total Highlight -->
+    <HBox alignment="CENTER" styleClass="card" style="-fx-background-color: -color-bg-hover; -fx-padding: 12;">
+        <Label text="%pos.grandTotal" styleClass="title-medium"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="lblTotalAmount" text="0.00 د.ج" styleClass="cart-total-label"/>
+    </HBox>
+
+    <!-- Payment Configuration -->
+    <VBox spacing="12">
+        <VBox spacing="4">
+            <Label text="%checkout.paymentMethod" styleClass="title-small"/>
+            <ComboBox fx:id="cbPaymentMethod" maxWidth="Infinity"/>
+        </VBox>
+
+        <!-- Installment Plan Options (Conditional) -->
+        <VBox fx:id="boxInstallment" spacing="8" visible="false" managed="false"
+              styleClass="card" style="-fx-background-color: #EFF6FF; -fx-border-color: #BFDBFE; -fx-border-radius: 8px; -fx-background-radius: 8px;">
+            <Label text="خطة التقسيط" styleClass="title-small" style="-fx-text-fill: -color-primary;"/>
+            <HBox spacing="10">
+                <VBox spacing="2" HBox.hgrow="ALWAYS">
+                    <Label text="الدفعة الأولى (د.ج)" styleClass="subtitle"/>
+                    <TextField fx:id="txtDownPayment" text="0.00"/>
+                </VBox>
+                <VBox spacing="2" HBox.hgrow="ALWAYS">
+                    <Label text="عدد الأقساط (شهور)" styleClass="subtitle"/>
+                    <ComboBox fx:id="cbNumInstallments" maxWidth="Infinity"/>
+                </VBox>
+            </HBox>
+        </VBox>
+
+        <!-- Amount Paid -->
+        <VBox spacing="4">
+            <Label text="%checkout.amountPaid" styleClass="title-small"/>
+            <TextField fx:id="txtAmountPaid" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+        </VBox>
+
+        <!-- Balance / Change -->
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label fx:id="lblBalanceType" text="%checkout.amountRemaining" styleClass="title-small"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblBalanceAmount" text="0.00 د.ج" styleClass="title-medium" style="-fx-text-fill: -color-success;"/>
+        </HBox>
+
+        <!-- Notes -->
+        <VBox spacing="4">
+            <Label text="ملاحظات الفاتورة" styleClass="subtitle"/>
+            <TextField fx:id="txtNotes" promptText="ملاحظات اختيارية..."/>
+        </VBox>
+    </VBox>
+
+    <Separator/>
+
+    <!-- Action Buttons -->
+    <HBox spacing="12" alignment="CENTER_RIGHT">
+        <Button text="%checkout.cancel" styleClass="btn-outline" onAction="#handleCancel"/>
+        <Button fx:id="btnConfirm" text="%checkout.confirm" styleClass="btn-success"
+                prefHeight="40" onAction="#handleConfirm"/>
+    </HBox>
+
+</VBox>

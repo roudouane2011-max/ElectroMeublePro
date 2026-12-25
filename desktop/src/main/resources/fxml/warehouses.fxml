@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.electrofurniture.desktop.ui.warehouses.WarehousesController"
+      spacing="16" style="-fx-background-color: transparent; -fx-padding: 8;">
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <VBox spacing="3">
+            <Label text="📦  إدارة المستودعات"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+            <Label fx:id="lblCount" text="0 مستودع"
+                   style="-fx-font-size: 13px; -fx-text-fill: #64748B;"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="➕ مستودع جديد" onAction="#handleAddWarehouse"
+                style="-fx-background-color: #1E6BFF; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 22; -fx-background-radius: 8; -fx-cursor: hand;"/>
+        <Button text="🔄 تحديث" onAction="#loadData"
+                style="-fx-background-color: #F1F5F9; -fx-text-fill: #475569; -fx-padding: 10 18; -fx-background-radius: 8; -fx-cursor: hand;"/>
+    </HBox>
+
+    <VBox styleClass="baytkum-card" VBox.vgrow="ALWAYS"
+          style="-fx-background-color: white; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 16;">
+        <TableView fx:id="tableWarehouses" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colActions" text="إجراءات" prefWidth="140"/>
+                <TableColumn fx:id="colActive" text="الحالة" prefWidth="110"/>
+                <TableColumn fx:id="colAddress" text="العنوان" prefWidth="280"/>
+                <TableColumn fx:id="colType" text="النوع" prefWidth="160"/>
+                <TableColumn fx:id="colName" text="اسم المستودع" prefWidth="250"/>
+            </columns>
+            <placeholder>
+                <VBox alignment="CENTER" spacing="8" style="-fx-padding: 40;">
+                    <Label text="📦" style="-fx-font-size: 48px; -fx-opacity: 0.3;"/>
+                    <Label text="لا يوجد مستودعات بعد"
+                           style="-fx-text-fill: #64748B; -fx-font-size: 14px;"/>
+                    <Label text="ابدأ بإضافة مستودعك الأول بالضغط على «مستودع جديد»"
+                           style="-fx-text-fill: #94A3B8; -fx-font-size: 12px;"/>
+                </VBox>
+            </placeholder>
+        </TableView>
+    </VBox>
+
+</VBox>

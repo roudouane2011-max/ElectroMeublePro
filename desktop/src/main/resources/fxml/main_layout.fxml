@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.Circle?>
+
+<BorderPane fx:id="rootBorderPane" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.electrofurniture.desktop.ui.main.MainLayoutController"
+            styleClass="main-container" prefWidth="1400" prefHeight="860"
+            minWidth="1024" minHeight="640">
+
+    <top>
+        <HBox fx:id="topHeaderBox" alignment="CENTER" spacing="14" styleClass="baytkum-header">
+            <!-- Brand -->
+            <HBox alignment="CENTER_RIGHT" spacing="12">
+                <ImageView fx:id="imgBrandLogo" fitWidth="38" fitHeight="38" preserveRatio="true"/>
+                <VBox alignment="CENTER_RIGHT" spacing="1">
+                    <Label fx:id="lblStoreName" text="ElectroMeublePro" styleClass="brand-title-ar"/>
+                    <Label fx:id="lblStoreTagline" text="الأثاث والأجهزة الكهرومنزلية" styleClass="brand-subtitle-ar"/>
+                </VBox>
+                <Label fx:id="lblLicenseBadge" text="" visible="false" onMouseClicked="#handleLicenseBadgeClick"
+                       style="-fx-padding: 4 10; -fx-background-radius: 20; -fx-font-size: 11px; -fx-font-weight: bold; -fx-cursor: hand;"/>
+            </HBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <!-- Search -->
+            <HBox alignment="CENTER_RIGHT" spacing="10" styleClass="baytkum-search-box" prefWidth="380">
+                <TextField fx:id="txtGlobalSearch" promptText="البحث عن منتجات، طلبات، عملاء..."
+                           HBox.hgrow="ALWAYS" styleClass="baytkum-search-field"/>
+                <Label text="🔍" style="-fx-font-size: 14px; -fx-text-fill: #94A3B8;"/>
+            </HBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <!-- Controls & Window Actions -->
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Button fx:id="btnDateFilter" text="📅 اليوم ▼" onAction="#handleDateFilterClick" styleClass="date-filter-btn"/>
+                <Button fx:id="btnLanguageToggle" text="🌐 AR" onAction="#handleLanguageToggle"
+                        style="-fx-background-color: white; -fx-border-color: #E2E8F0; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 4 10; -fx-font-size: 11.5px; -fx-font-weight: bold; -fx-text-fill: #1E6BFF; -fx-cursor: hand;"/>
+                <StackPane fx:id="notificationStack" style="-fx-cursor: hand;" onMouseClicked="#handleNotificationsClick">
+                    <Button text="🔔" style="-fx-background-color: transparent; -fx-font-size: 18px; -fx-text-fill: #475569; -fx-cursor: hand;"/>
+                    <Label fx:id="lblNotificationBadge" text="0" visible="false"
+                           style="-fx-background-color: #EF4444; -fx-text-fill: white; -fx-font-size: 10px; -fx-font-weight: bold; -fx-padding: 1 6; -fx-background-radius: 10; -fx-translate-x: 10; -fx-translate-y: -8;"/>
+                </StackPane>
+
+                <Separator orientation="VERTICAL" style="-fx-padding: 0 4;"/>
+
+                <HBox alignment="CENTER" spacing="4">
+                    <Button fx:id="btnWindowMinimize" text="—" onAction="#handleWindowMinimize"
+                            styleClass="window-control-btn"/>
+                    <Button fx:id="btnWindowMaximize" text="□" onAction="#handleWindowMaximize"
+                            styleClass="window-control-btn"/>
+                    <Button fx:id="btnWindowClose" text="✕" onAction="#handleWindowClose"
+                            styleClass="window-control-btn, window-close-btn"/>
+                </HBox>
+            </HBox>
+        </HBox>
+    </top>
+
+    <!-- Sidebar (wrapped in ScrollPane for small screens) -->
+    <right>
+        <ScrollPane fx:id="sidebarScroll" fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED"
+                    style="-fx-background-color: white; -fx-background: white; -fx-border-width: 0;"
+                    prefWidth="230" minWidth="210" maxWidth="260">
+            <content>
+                <VBox fx:id="sidebarBox" spacing="4"
+                      styleClass="baytkum-sidebar, baytkum-sidebar-right"
+                      style="-fx-padding: 14 10;">
+
+                    <Button fx:id="btnNavDashboard"    text="🏠  لوحة التحكم"     styleClass="sidebar-nav-btn" onAction="#showOverview"/>
+                    <Button fx:id="btnNavPos"          text="⚡  نقطة البيع"       styleClass="sidebar-nav-btn" onAction="#showPos"/>
+                    <Button fx:id="btnNavProducts"     text="🛋  المنتجات"         styleClass="sidebar-nav-btn" onAction="#showProducts"/>
+                    <Button fx:id="btnNavInventory"    text="📦  المخزون"          styleClass="sidebar-nav-btn" onAction="#showInventory"/>
+                    <Button fx:id="btnNavWarehouses"   text="🏭  المستودعات"       styleClass="sidebar-nav-btn" onAction="#showWarehouses"/>
+                    <Button fx:id="btnNavPromotions"   text="🏷  العروض الترويجية" styleClass="sidebar-nav-btn" onAction="#showPromotions"/>
+                    <Button fx:id="btnNavStockCount"   text="📋  الجرد"            styleClass="sidebar-nav-btn" onAction="#showStockCount"/>
+                    <Button fx:id="btnNavCustomers"    text="👥  العملاء"          styleClass="sidebar-nav-btn" onAction="#showCustomers"/>
+                    <Button fx:id="btnNavSales"        text="🛍  المبيعات"         styleClass="sidebar-nav-btn" onAction="#showOrders"/>
+                    <Button fx:id="btnNavPurchases"    text="🚚  المشتريات"        styleClass="sidebar-nav-btn" onAction="#showPurchases"/>
+                    <Button fx:id="btnNavCredit"       text="💳  التقسيط / الائتمان" styleClass="sidebar-nav-btn" onAction="#showCredit"/>
+                    <Button fx:id="btnNavReports"      text="📊  التقارير"         styleClass="sidebar-nav-btn" onAction="#showReports"/>
+                    <Button fx:id="btnNavDebts"        text="💰  الديون"           styleClass="sidebar-nav-btn" onAction="#showDebts"/>
+                    <Button fx:id="btnNavZakat"        text="🕌  الزكاة"           styleClass="sidebar-nav-btn" onAction="#showZakat"/>
+                    <Button fx:id="btnNavBranches"     text="🏢  الفروع"           styleClass="sidebar-nav-btn" onAction="#showBranches" visible="false" managed="false"/>
+                    <Button fx:id="btnNavUsers"        text="🧑‍💼  المستخدمون"    styleClass="sidebar-nav-btn" onAction="#showUsers"/>
+                    <Button fx:id="btnNavSettings"     text="⚙  الإعدادات"         styleClass="sidebar-nav-btn" onAction="#showSettings"/>
+
+                    <Region prefHeight="20"/>
+
+                    <VBox alignment="CENTER" spacing="4"
+                          style="-fx-background-color: #F8FAFC; -fx-padding: 10; -fx-border-radius: 8; -fx-background-radius: 8; -fx-border-color: #E2E8F0;">
+                        <Label text="ElectroMeuble Pro" style="-fx-font-weight: bold; -fx-font-size: 11px; -fx-text-fill: #1E6BFF;"/>
+                        <Label text="v2.5" style="-fx-font-size: 10px; -fx-text-fill: #94A3B8;"/>
+                    </VBox>
+
+                </VBox>
+            </content>
+        </ScrollPane>
+    </right>
+
+    <center>
+        <StackPane fx:id="contentArea" style="-fx-padding: 16 20 20 20; -fx-background-color: #F4F7FC;">
+        </StackPane>
+    </center>
+
+</BorderPane>

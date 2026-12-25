@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.electrofurniture.desktop.ui.reports.ReportsViewController"
+      spacing="16" style="-fx-background-color: transparent; -fx-padding: 8;">
+
+    <!-- Header -->
+    <HBox spacing="12" alignment="CENTER_LEFT"
+          style="-fx-background-color: white; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 14 18;">
+        <Label text="📊  التقارير المالية والتحليلات"
+               style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="🔄  تحديث" onAction="#loadReportData"
+                style="-fx-background-color: #1E6BFF; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 8; -fx-cursor: hand;"/>
+    </HBox>
+
+    <!-- KPI Cards -->
+    <HBox spacing="12">
+        <VBox styleClass="baytkum-card" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: white; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 16;">
+            <Label text="إجمالي المبيعات (هذا الشهر)" style="-fx-font-size: 12px; -fx-text-fill: #64748B;"/>
+            <Label fx:id="lblTotalSales" text="0 دج"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1E6BFF;"/>
+            <Label fx:id="lblSalesCount" text="0 فاتورة"
+                   style="-fx-font-size: 11px; -fx-text-fill: #94A3B8;"/>
+        </VBox>
+
+        <VBox styleClass="baytkum-card" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: #ECFDF5; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 16;">
+            <Label text="مجمل الربح" style="-fx-font-size: 12px; -fx-text-fill: #065F46;"/>
+            <Label fx:id="lblGrossProfit" text="0 دج"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #059669;"/>
+            <Label fx:id="lblGrossMarginPct" text="0%"
+                   style="-fx-font-size: 11px; -fx-text-fill: #059669;"/>
+        </VBox>
+
+        <VBox styleClass="baytkum-card" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: #FEF2F2; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 16;">
+            <Label text="المصاريف" style="-fx-font-size: 12px; -fx-text-fill: #991B1B;"/>
+            <Label fx:id="lblTotalExpenses" text="0 دج"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #DC2626;"/>
+            <Label text="مصاريف تشغيلية" style="-fx-font-size: 11px; -fx-text-fill: #991B1B;"/>
+        </VBox>
+
+        <VBox styleClass="baytkum-card" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: #EFF6FF; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 16;">
+            <Label text="صافي الربح" style="-fx-font-size: 12px; -fx-text-fill: #1E40AF;"/>
+            <Label fx:id="lblNetProfit" text="0 دج"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1E6BFF;"/>
+            <Label fx:id="lblNetMarginPct" text="0%"
+                   style="-fx-font-size: 11px; -fx-text-fill: #1E40AF;"/>
+        </VBox>
+
+        <VBox styleClass="baytkum-card" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: #E0F2FE; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 16;">
+            <Label text="قيمة المخزون" style="-fx-font-size: 12px; -fx-text-fill: #0369A1;"/>
+            <Label fx:id="lblStockValuation" text="0 دج"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #0284C7;"/>
+            <Label text="بسعر التكلفة" style="-fx-font-size: 11px; -fx-text-fill: #0369A1;"/>
+        </VBox>
+    </HBox>
+
+    <!-- Second row: receivables / payables -->
+    <HBox spacing="12">
+        <VBox styleClass="baytkum-card" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: white; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 16;">
+            <Label text="💵 ديون العملاء (مستحقات لك)" style="-fx-font-size: 12px; -fx-text-fill: #64748B;"/>
+            <Label fx:id="lblReceivables" text="0 دج"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #10B981;"/>
+        </VBox>
+
+        <VBox styleClass="baytkum-card" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: white; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 16;">
+            <Label text="📤 ديون الموردين (عليك)" style="-fx-font-size: 12px; -fx-text-fill: #64748B;"/>
+            <Label fx:id="lblPayables" text="0 دج"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #DC2626;"/>
+        </VBox>
+
+        <VBox styleClass="baytkum-card" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: white; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 16;">
+            <Label text="⚠️ منتجات منخفضة المخزون" style="-fx-font-size: 12px; -fx-text-fill: #64748B;"/>
+            <Label fx:id="lblLowStockCount" text="0"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #0284C7;"/>
+        </VBox>
+
+        <VBox styleClass="baytkum-card" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: white; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 16;">
+            <Label text="📅 أقساط متأخرة" style="-fx-font-size: 12px; -fx-text-fill: #64748B;"/>
+            <Label fx:id="lblOverdueCount" text="0"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #DC2626;"/>
+        </VBox>
+    </HBox>
+
+    <!-- Top Selling Table -->
+    <VBox styleClass="baytkum-card" VBox.vgrow="ALWAYS" spacing="10"
+          style="-fx-background-color: white; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 16;">
+
+        <HBox alignment="CENTER_LEFT">
+            <Label text="🏆  المنتجات الأكثر مبيعاً"
+                   style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+        </HBox>
+
+        <TableView fx:id="tableTopSelling" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colRank"     text="#"              prefWidth="50"/>
+                <TableColumn fx:id="colSku"      text="SKU"            prefWidth="130"/>
+                <TableColumn fx:id="colName"     text="المنتج"         prefWidth="280"/>
+                <TableColumn fx:id="colCategory" text="الفئة"          prefWidth="140"/>
+                <TableColumn fx:id="colQtySold"  text="الكمية المباعة" prefWidth="120"/>
+                <TableColumn fx:id="colRevenue"  text="الإيرادات"      prefWidth="140"/>
+                <TableColumn fx:id="colProfit"   text="الربح"          prefWidth="140"/>
+            </columns>
+            <placeholder>
+                <VBox alignment="CENTER" spacing="8" style="-fx-padding: 40;">
+                    <Label text="📊" style="-fx-font-size: 48px; -fx-opacity: 0.3;"/>
+                    <Label text="لا توجد بيانات مبيعات بعد" style="-fx-text-fill: #64748B; -fx-font-size: 14px;"/>
+                    <Label text="ابدأ ببيع منتجات لتظهر هنا" style="-fx-text-fill: #94A3B8; -fx-font-size: 12px;"/>
+                </VBox>
+            </placeholder>
+        </TableView>
+
+    </VBox>
+
+</VBox>

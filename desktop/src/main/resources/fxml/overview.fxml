@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.AreaChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.electrofurniture.desktop.ui.overview.OverviewController"
+            style="-fx-background: transparent; -fx-background-color: transparent; -fx-border-width: 0;">
+    <content>
+        <VBox spacing="18" style="-fx-padding: 4 4 24 4;">
+
+            <!-- 1. Top 4 KPI Cards -->
+            <HBox spacing="16" alignment="CENTER">
+                
+                <!-- Card 1 (Right in RTL): مبيعات اليوم -->
+                <HBox spacing="16" alignment="CENTER_RIGHT" styleClass="kpi-card" HBox.hgrow="ALWAYS">
+                    <StackPane styleClass="kpi-icon-container, kpi-icon-blue">
+                        <Label text="📊" style="-fx-font-size: 18px;"/>
+                    </StackPane>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <VBox alignment="CENTER_RIGHT" spacing="4">
+                        <Label text="مبيعات اليوم" styleClass="kpi-title"/>
+                        <HBox alignment="BASELINE_RIGHT" spacing="4">
+                            <Label text="دج" styleClass="kpi-currency"/>
+                            <Label fx:id="lblTodaySales" text="0" styleClass="kpi-value"/>
+                        </HBox>
+                    </VBox>
+                </HBox>
+
+                <!-- Card 2: طلبات جديدة -->
+                <HBox spacing="16" alignment="CENTER_RIGHT" styleClass="kpi-card" HBox.hgrow="ALWAYS">
+                    <StackPane styleClass="kpi-icon-container, kpi-icon-green">
+                        <Label text="🛒" style="-fx-font-size: 18px;"/>
+                    </StackPane>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <VBox alignment="CENTER_RIGHT" spacing="4">
+                        <Label text="طلبات جديدة" styleClass="kpi-title"/>
+                        <Label fx:id="lblNewOrders" text="0" styleClass="kpi-value"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Card 3: منتجات منخفضة المخزون -->
+                <HBox spacing="16" alignment="CENTER_RIGHT" styleClass="kpi-card" HBox.hgrow="ALWAYS">
+                    <StackPane styleClass="kpi-icon-container, kpi-icon-amber">
+                        <Label text="📦" style="-fx-font-size: 18px;"/>
+                    </StackPane>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <VBox alignment="CENTER_RIGHT" spacing="4">
+                        <Label text="منتجات منخفضة المخزون" styleClass="kpi-title"/>
+                        <Label fx:id="lblLowStock" text="0" styleClass="kpi-value"/>
+                    </VBox>
+                </HBox>
+
+                <!-- Card 4 (Left in RTL): طلبات متأخرة -->
+                <HBox spacing="16" alignment="CENTER_RIGHT" styleClass="kpi-card" HBox.hgrow="ALWAYS">
+                    <StackPane styleClass="kpi-icon-container, kpi-icon-red">
+                        <Label text="⏱" style="-fx-font-size: 18px;"/>
+                    </StackPane>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <VBox alignment="CENTER_RIGHT" spacing="4">
+                        <Label text="طلبات متأخرة" styleClass="kpi-title"/>
+                        <Label fx:id="lblDelayedOrders" text="0" styleClass="kpi-value"/>
+                    </VBox>
+                </HBox>
+
+            </HBox>
+
+            <!-- 2. Middle Section: Weekly Sales Chart + Stock Alerts -->
+            <HBox spacing="18">
+
+                <!-- Middle Right: Weekly Sales Chart -->
+                <VBox spacing="14" styleClass="baytkum-card" HBox.hgrow="ALWAYS" prefWidth="760">
+                    <HBox alignment="CENTER_RIGHT">
+                        <Label text="المبيعات هذا الأسبوع" styleClass="card-title"/>
+                    </HBox>
+                    <AreaChart fx:id="salesChart" prefHeight="260"
+                               style="-fx-padding: 0; -fx-background-color: transparent;">
+                        <xAxis>
+                            <CategoryAxis fx:id="xAxis" side="BOTTOM" tickLabelGap="6"/>
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis fx:id="yAxis" side="LEFT" tickUnit="15000" lowerBound="0" upperBound="60000"/>
+                        </yAxis>
+                    </AreaChart>
+                </VBox>
+
+                <!-- Middle Left: Inventory Alerts Card -->
+                <VBox spacing="14" styleClass="baytkum-card" prefWidth="420">
+                    <HBox alignment="CENTER_RIGHT">
+                        <Hyperlink text="← عرض الكل" styleClass="link-view-all"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="تنبيهات المخزون" styleClass="card-title"/>
+                    </HBox>
+                    <VBox fx:id="alertsContainer" spacing="6"/>
+                </VBox>
+
+            </HBox>
+
+            <!-- 3. Bottom Section: Recent Orders Table -->
+            <VBox spacing="12" styleClass="baytkum-card">
+                <HBox alignment="CENTER_RIGHT">
+                    <Hyperlink text="← عرض الكل" styleClass="link-view-all"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label text="آخر الطلبات" styleClass="card-title"/>
+                </HBox>
+
+                <!-- Table Column Header Row -->
+                <HBox spacing="14" alignment="CENTER_RIGHT"
+                      style="-fx-padding: 10 8; -fx-background-color: #F8FAFC; -fx-background-radius: 8; -fx-border-color: #E2E8F0; -fx-border-width: 1; -fx-border-radius: 8;">
+                    <Label text="إجراءات" style="-fx-font-weight: bold; -fx-text-fill: #64748B; -fx-pref-width: 120; -fx-alignment: center;"/>
+                    <Label text="التاريخ" style="-fx-font-weight: bold; -fx-text-fill: #64748B; -fx-pref-width: 110; -fx-alignment: center-right;"/>
+                    <Label text="الحالة" style="-fx-font-weight: bold; -fx-text-fill: #64748B; -fx-pref-width: 100; -fx-alignment: center;"/>
+                    <Label text="المبلغ" style="-fx-font-weight: bold; -fx-text-fill: #64748B; -fx-pref-width: 100; -fx-alignment: center-right;"/>
+                    <Label text="المنتج" style="-fx-font-weight: bold; -fx-text-fill: #64748B; -fx-pref-width: 180; -fx-alignment: center-right;"/>
+                    <Label text="العميل" style="-fx-font-weight: bold; -fx-text-fill: #64748B; -fx-pref-width: 140; -fx-alignment: center-right;"/>
+                    <Label text="#" style="-fx-font-weight: bold; -fx-text-fill: #64748B; -fx-pref-width: 70; -fx-alignment: center-right;"/>
+                </HBox>
+
+                <!-- Order Rows Container -->
+                <VBox fx:id="recentOrdersContainer" spacing="0"/>
+            </VBox>
+
+        </VBox>
+    </content>
+</ScrollPane>

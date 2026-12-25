@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.electrofurniture.desktop.ui.users.UsersController"
+      spacing="16" style="-fx-background-color: transparent; -fx-padding: 8;">
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <Label text="👥  إدارة المستخدمين والصلاحيات"
+               style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="➕ مستخدم جديد" onAction="#handleAddUser"
+                style="-fx-background-color: #1E6BFF; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 22; -fx-background-radius: 8; -fx-cursor: hand;"/>
+        <Button text="🔄 تحديث" onAction="#loadData"
+                style="-fx-background-color: #F1F5F9; -fx-text-fill: #475569; -fx-padding: 10 18; -fx-background-radius: 8; -fx-cursor: hand;"/>
+    </HBox>
+
+    <VBox styleClass="baytkum-card" VBox.vgrow="ALWAYS"
+          style="-fx-background-color: white; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 16;">
+        <TableView fx:id="tableUsers" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colActions" text="إجراءات" prefWidth="340"/>
+                <TableColumn fx:id="colActive" text="الحالة" prefWidth="100"/>
+                <TableColumn fx:id="colRoles" text="الصلاحيات" prefWidth="220"/>
+                <TableColumn fx:id="colPhone" text="الهاتف" prefWidth="150"/>
+                <TableColumn fx:id="colUsername" text="اسم المستخدم" prefWidth="160"/>
+                <TableColumn fx:id="colFullName" text="الاسم الكامل" prefWidth="220"/>
+            </columns>
+            <placeholder>
+                <Label text="لا يوجد مستخدمون بعد"/>
+            </placeholder>
+        </TableView>
+    </VBox>
+
+</VBox>

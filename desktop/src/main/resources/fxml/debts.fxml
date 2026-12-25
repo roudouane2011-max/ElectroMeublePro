@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.electrofurniture.desktop.ui.debts.DebtsController"
+      spacing="16" style="-fx-background-color: transparent; -fx-padding: 8;">
+
+    <!-- KPI row -->
+    <HBox spacing="14" alignment="CENTER">
+
+        <VBox styleClass="baytkum-card" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: white; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 18;">
+            <Label text="💵 إجمالي المستحقات" style="-fx-font-size: 13px; -fx-text-fill: #64748B;"/>
+            <Label fx:id="lblTotalDebt" text="0.00 دج"
+                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #1E6BFF;"/>
+        </VBox>
+
+        <VBox styleClass="baytkum-card" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: #FEF2F2; -fx-border-color: #FECACA; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 18;">
+            <Label text="⚠️ متأخر +90 يوم" style="-fx-font-size: 13px; -fx-text-fill: #991B1B; -fx-font-weight: bold;"/>
+            <Label fx:id="lblOverdue90" text="0.00 دج"
+                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #DC2626;"/>
+        </VBox>
+
+        <VBox styleClass="baytkum-card" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: white; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 18;">
+            <Label text="👥 عدد المدينين" style="-fx-font-size: 13px; -fx-text-fill: #64748B;"/>
+            <Label fx:id="lblActiveDebtors" text="0"
+                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+        </VBox>
+
+        <VBox styleClass="baytkum-card" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: #E0F2FE; -fx-border-color: #BAE6FD; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 18;">
+            <Label text="📅 أقساط متأخرة" style="-fx-font-size: 13px; -fx-text-fill: #0369A1; -fx-font-weight: bold;"/>
+            <Label fx:id="lblOverdueInstallments" text="0"
+                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #0284C7;"/>
+        </VBox>
+
+    </HBox>
+
+    <!-- Debts table -->
+    <VBox styleClass="baytkum-card" VBox.vgrow="ALWAYS" spacing="10"
+          style="-fx-background-color: white; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 16;">
+
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="📋  تقادم ديون العملاء" style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="🔄 تحديث" onAction="#loadData"
+                    style="-fx-background-color: #F1F5F9; -fx-text-fill: #475569; -fx-padding: 8 14; -fx-background-radius: 8; -fx-cursor: hand;"/>
+        </HBox>
+
+        <TableView fx:id="tableDebts" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colActions" text="إجراءات" prefWidth="180"/>
+                <TableColumn fx:id="col90Plus" text="+90 يوم" prefWidth="120"/>
+                <TableColumn fx:id="col61to90" text="61-90" prefWidth="100"/>
+                <TableColumn fx:id="col31to60" text="31-60" prefWidth="100"/>
+                <TableColumn fx:id="colCurrent" text="حديث (0-30)" prefWidth="120"/>
+                <TableColumn fx:id="colTotal" text="الإجمالي" prefWidth="130"/>
+                <TableColumn fx:id="colPhone" text="الهاتف" prefWidth="140"/>
+                <TableColumn fx:id="colCustomer" text="العميل" prefWidth="200"/>
+            </columns>
+            <placeholder>
+                <Label text="✅ لا توجد ديون مستحقة" style="-fx-text-fill: #10B981; -fx-font-size: 14px;"/>
+            </placeholder>
+        </TableView>
+
+    </VBox>
+
+</VBox>

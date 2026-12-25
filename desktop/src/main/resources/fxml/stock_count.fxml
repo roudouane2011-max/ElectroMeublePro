@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.electrofurniture.desktop.ui.stockcount.StockCountController"
+      spacing="14" style="-fx-background-color: transparent; -fx-padding: 8;">
+
+    <!-- Header -->
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <VBox spacing="3">
+            <Label text="📋  جرد المخزون الدوري"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+            <Label fx:id="lblSessionInfo" text="لا توجد جلسة نشطة"
+                   style="-fx-font-size: 12px; -fx-text-fill: #64748B;"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="lblStatusBadge" text="—"/>
+    </HBox>
+
+    <!-- KPI cards -->
+    <HBox spacing="12">
+        <VBox styleClass="baytkum-card" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: white; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 12;">
+            <Label text="إجمالي المنتجات" style="-fx-font-size: 11px; -fx-text-fill: #64748B;"/>
+            <Label fx:id="lblTotalItems" text="0"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+        </VBox>
+        <VBox styleClass="baytkum-card" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: #E0F2FE; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 12;">
+            <Label text="منتجات بها فرق" style="-fx-font-size: 11px; -fx-text-fill: #0369A1;"/>
+            <Label fx:id="lblWithDiff" text="0"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #0284C7;"/>
+        </VBox>
+        <VBox styleClass="baytkum-card" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: #FEF2F2; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 12;">
+            <Label text="نقص إجمالي" style="-fx-font-size: 11px; -fx-text-fill: #991B1B;"/>
+            <Label fx:id="lblShortage" text="0"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #DC2626;"/>
+        </VBox>
+        <VBox styleClass="baytkum-card" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: #EFF6FF; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 12;">
+            <Label text="زيادة إجمالية" style="-fx-font-size: 11px; -fx-text-fill: #1E40AF;"/>
+            <Label fx:id="lblSurplus" text="0"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1E6BFF;"/>
+        </VBox>
+    </HBox>
+
+    <!-- Toolbar -->
+    <HBox spacing="8" alignment="CENTER_LEFT"
+          style="-fx-background-color: #F8FAFC; -fx-background-radius: 10; -fx-padding: 10 12;">
+        <Label text="المستودع:" style="-fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 12px;"/>
+        <ComboBox fx:id="cbWarehouse" prefWidth="220"/>
+        <Button fx:id="btnCreateSession" text="➕ بدء جرد جديد" onAction="#handleCreateSession"
+                style="-fx-background-color: #1E6BFF; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 18; -fx-background-radius: 8; -fx-cursor: hand;"/>
+        <Button fx:id="btnRefresh" text="🔄 تحديث" onAction="#handleRefresh"
+                style="-fx-background-color: #FFFFFF; -fx-border-color: #E2E8F0; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 8 16; -fx-text-fill: #475569; -fx-cursor: hand;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button fx:id="btnRecord" text="💾 حفظ الكميات" onAction="#handleRecord"
+                style="-fx-background-color: #EFF6FF; -fx-text-fill: #1E6BFF; -fx-font-weight: bold; -fx-padding: 8 18; -fx-background-radius: 8; -fx-cursor: hand;"/>
+        <Button fx:id="btnFinalize" text="✅ اعتماد الجرد" onAction="#handleFinalize"
+                style="-fx-background-color: #10B981; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 18; -fx-background-radius: 8; -fx-cursor: hand;"/>
+        <Button fx:id="btnCancel" text="✕ إلغاء" onAction="#handleCancelSession"
+                style="-fx-background-color: #F1F5F9; -fx-text-fill: #DC2626; -fx-padding: 8 14; -fx-background-radius: 8; -fx-cursor: hand;"/>
+    </HBox>
+
+    <!-- Table -->
+    <VBox styleClass="baytkum-card" VBox.vgrow="ALWAYS"
+          style="-fx-background-color: white; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 12;">
+
+        <Label text="📌 اضغط مرتين على خلية «الفعلي» لتعديل الكمية"
+               style="-fx-font-size: 11px; -fx-text-fill: #94A3B8; -fx-padding: 0 0 8 0;"/>
+
+        <TableView fx:id="tableItems" VBox.vgrow="ALWAYS" editable="true">
+            <columns>
+                <TableColumn fx:id="colNotes" text="ملاحظات" prefWidth="200"/>
+                <TableColumn fx:id="colDiff" text="الفرق" prefWidth="100"/>
+                <TableColumn fx:id="colCounted" text="الفعلي" prefWidth="110"/>
+                <TableColumn fx:id="colExpected" text="المتوقع" prefWidth="110"/>
+                <TableColumn fx:id="colName" text="المنتج" prefWidth="280"/>
+                <TableColumn fx:id="colSku" text="SKU" prefWidth="130"/>
+            </columns>
+            <placeholder>
+                <Label text="لا توجد جلسة نشطة — ابدأ جردًا جديدًا" style="-fx-text-fill: #94A3B8;"/>
+            </placeholder>
+        </TableView>
+    </VBox>
+
+</VBox>

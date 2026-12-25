@@ -1,0 +1,667 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.electrofurniture.desktop.ui.settings.SettingsViewController"
+      spacing="16" style="-fx-background-color: transparent; -fx-padding: 8;">
+
+    <HBox spacing="12" alignment="CENTER_LEFT" style="-fx-background-color: white; -fx-padding: 10 16; -fx-background-radius: 10; -fx-border-color: #E2E8F0; -fx-border-radius: 10;">
+        <Label text="âš™  Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª Ø§Ù„Ù†Ø¸Ø§Ù…" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        
+        <!-- Connection status bar -->
+        <HBox fx:id="boxConnectionStatus" spacing="8" alignment="CENTER_LEFT" style="-fx-background-color: #F8FAFC; -fx-padding: 6 12; -fx-background-radius: 20; -fx-border-color: #E2E8F0; -fx-border-radius: 20;">
+            <Label fx:id="lblConnectionDot" text="â—" style="-fx-text-fill: #10B981; -fx-font-size: 13px;"/>
+            <Label fx:id="lblConnectionStatus" text="Ù…ØªØµÙ„ Ø¨Ø§Ù„Ø®Ø§Ø¯Ù… Ø§Ù„Ù…Ø­Ù„ÙŠ (8085)" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #0F172A;"/>
+            <ProgressIndicator fx:id="progressLoading" prefWidth="16" prefHeight="16" visible="false" managed="false"/>
+            <Button fx:id="btnRetryConnection" text="ðŸ”„ Ø¥Ø¹Ø§Ø¯Ø© Ø§Ù„Ù…Ø­Ø§ÙˆÙ„Ø©" onAction="#loadSettings" visible="false" managed="false"
+                    style="-fx-background-color: #1E6BFF; -fx-text-fill: white; -fx-font-size: 11px; -fx-font-weight: bold; -fx-padding: 3 8; -fx-background-radius: 10; -fx-cursor: hand;"/>
+        </HBox>
+
+        <Label fx:id="lblStatus" text=""/>
+    </HBox>
+
+    <TabPane VBox.vgrow="ALWAYS" tabClosingPolicy="UNAVAILABLE"
+             style="-fx-background-color: white; -fx-background-radius: 12;">
+
+        <Tab text="ðŸ§¾  Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª Ø§Ù„ÙÙˆØ§ØªÙŠØ± ÙˆØ§Ù„Ù…Ø¤Ø³Ø³Ø©">
+            <ScrollPane fitToWidth="true" style="-fx-background: white; -fx-border-width: 0;">
+                <VBox spacing="18" style="-fx-padding: 24;">
+                    <Label text="ØªØ®ØµÙŠØµ Ø¨ÙŠØ§Ù†Ø§Øª Ø§Ù„Ù…Ø¤Ø³Ø³Ø© Ø§Ù„Ø±Ø³Ù…ÙŠØ©ØŒ Ø§Ù„Ø´Ø¹Ø§Ø±ØŒ Ø§Ù„Ø£Ø±Ù‚Ø§Ù… Ø§Ù„Ø¬Ø¨Ø§Ø¦ÙŠØ©ØŒ ÙˆØªØ°ÙŠÙŠÙ„ Ø§Ù„ÙÙˆØ§ØªÙŠØ± ÙˆØ§Ù„ÙˆØµÙˆÙ„Ø§Øª" style="-fx-text-fill: #64748B; -fx-font-size: 13px;"/>
+                    <Separator/>
+
+                    <!-- 1. Ø§Ù„Ø´Ø¹Ø§Ø± Ø§Ù„Ø±Ø³Ù…ÙŠ -->
+                    <VBox spacing="10" style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 16;">
+                        <Label text="ðŸ–¼  Ø´Ø¹Ø§Ø± Ø§Ù„Ù…Ø¤Ø³Ø³Ø© Ø§Ù„Ø±Ø³Ù…ÙŠ (ÙŠØ¸Ù‡Ø± ÙÙŠ ØªØ±ÙˆÙŠØ³Ø© Ø¬Ù…ÙŠØ¹ Ø§Ù„ÙÙˆØ§ØªÙŠØ± ÙˆØ¹Ù‚ÙˆØ¯ Ø§Ù„ØªÙ‚Ø³ÙŠØ· ÙˆØ§Ù„Ø¶Ù…Ø§Ù†)" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+                        <HBox spacing="20" alignment="CENTER_LEFT">
+                            <StackPane prefWidth="180" prefHeight="110" style="-fx-background-color: white; -fx-border-color: #CBD5E1; -fx-border-radius: 8; -fx-background-radius: 8;">
+                                <ImageView fx:id="imgStoreLogo" fitWidth="170" fitHeight="100" preserveRatio="true"/>
+                                <Label fx:id="lblNoLogoPlaceholder" text="Ù„Ø§ ÙŠÙˆØ¬Ø¯ Ø´Ø¹Ø§Ø±" style="-fx-text-fill: #94A3B8; -fx-font-size: 12px;"/>
+                            </StackPane>
+                            <VBox spacing="10" alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+                                <Label fx:id="lblLogoStatus" text="ÙŠÙ…ÙƒÙ†Ùƒ Ø±ÙØ¹ Ø´Ø¹Ø§Ø± Ø§Ù„Ù…Ø¤Ø³Ø³Ø© Ø¨ØµÙŠØºØ© PNG Ø£Ùˆ JPG (Ø­ØªÙ‰ 3 Ù…ÙŠØºØ§Ø¨Ø§ÙŠØª)" style="-fx-font-size: 12px; -fx-text-fill: #64748B;"/>
+                                <HBox spacing="10">
+                                    <Button fx:id="btnBrowseLogo" text="ðŸ“  Ø§Ø®ØªÙŠØ§Ø± Ø´Ø¹Ø§Ø± Ù…Ù† Ø§Ù„Ø­Ø§Ø³ÙˆØ¨..." onAction="#handleBrowseLogo"
+                                            style="-fx-background-color: #0284C7; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 7 16; -fx-background-radius: 6; -fx-cursor: hand;"/>
+                                    <Button fx:id="btnRemoveLogo" text="ðŸ—‘  Ø­Ø°Ù Ø§Ù„Ø´Ø¹Ø§Ø±" onAction="#handleRemoveLogo"
+                                            style="-fx-background-color: #FEE2E2; -fx-text-fill: #DC2626; -fx-font-weight: bold; -fx-padding: 7 14; -fx-background-radius: 6; -fx-cursor: hand;"/>
+                                </HBox>
+                                <Label text="ðŸ’¡ ÙŠÙØ­ÙØ¸ Ø§Ù„Ø´Ø¹Ø§Ø± Ø¨Ø´ÙƒÙ„ Ø¯Ø§Ø¦Ù… ÙÙŠ Ù‚Ø§Ø¹Ø¯Ø© Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª ÙˆÙŠØ¸Ù‡Ø± Ù„Ø¬Ù…ÙŠØ¹ Ø§Ù„Ø­ÙˆØ§Ø³ÙŠØ¨ Ø§Ù„Ù…ØªØµÙ„Ø© ÙÙˆØ±Ø§Ù‹." style="-fx-font-size: 11px; -fx-text-fill: #0369A1;"/>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+
+                    <!-- 2. Ø¨ÙŠØ§Ù†Ø§Øª Ø§Ù„Ù…Ø¤Ø³Ø³Ø© ÙˆØ§Ù„ØªØ¹Ø±ÙŠÙ Ø§Ù„Ø¬Ø¨Ø§Ø¦ÙŠ -->
+                    <VBox spacing="12" style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 16;">
+                        <Label text="ðŸ¢  Ø§Ù„Ø¨ÙŠØ§Ù†Ø§Øª Ø§Ù„Ù‚Ø§Ù†ÙˆÙ†ÙŠØ© ÙˆØ§Ù„Ø¬Ø¨Ø§Ø¦ÙŠØ© Ù„Ù„Ù…Ø¤Ø³Ø³Ø©" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+
+                        <GridPane hgap="16" vgap="12">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="50"/>
+                                <ColumnConstraints percentWidth="50"/>
+                            </columnConstraints>
+
+                            <!-- Row 0: Name & Manager -->
+                            <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                <Label text="Ø§Ù„Ø§Ø³Ù… Ø§Ù„ØªØ¬Ø§Ø±ÙŠ Ù„Ù„Ù…Ø¤Ø³Ø³Ø© *" style="-fx-font-size: 12px; -fx-text-fill: #475569; -fx-font-weight: bold;"/>
+                                <TextField fx:id="txtStoreName" promptText="Ù…Ø«Ø§Ù„: Ø¥Ù„ÙƒØªØ±Ùˆ Ø£Ø«Ø§Ø« Ø¨Ø±ÙÙˆ"/>
+                            </VBox>
+                            <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                <Label text="Ø§Ø³Ù… Ø§Ù„Ù…Ø³Ø¤ÙˆÙ„ / Ø§Ù„Ù…Ø³ÙŠØ± Ø§Ù„Ù…ÙÙˆØ¶" style="-fx-font-size: 12px; -fx-text-fill: #475569; -fx-font-weight: bold;"/>
+                                <TextField fx:id="txtStoreManager" promptText="Ù…Ø«Ø§Ù„: Ø¨Ù† Ø¹ÙŠØ³Ù‰ Ù…Ø­Ù…Ø¯"/>
+                            </VBox>
+
+                            <!-- Row 1: Address & Phone -->
+                            <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                <Label text="Ø§Ù„Ø¹Ù†ÙˆØ§Ù† ÙˆØ§Ù„Ù…Ù‚Ø± Ø§Ù„ØªØ¬Ø§Ø±ÙŠ *" style="-fx-font-size: 12px; -fx-text-fill: #475569; -fx-font-weight: bold;"/>
+                                <TextField fx:id="txtStoreAddress" promptText="Ù…Ø«Ø§Ù„: Ø­ÙŠ Ø§Ù„Ù†ØµØ±ØŒ Ø§Ù„Ù…Ù†ÙŠØ¹Ø©"/>
+                            </VBox>
+                            <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                <Label text="Ø£Ø±Ù‚Ø§Ù… Ø§Ù„Ù‡Ø§ØªÙ ÙˆØ§Ù„Ø§ØªØµØ§Ù„" style="-fx-font-size: 12px; -fx-text-fill: #475569; -fx-font-weight: bold;"/>
+                                <TextField fx:id="txtStorePhone" promptText="Ù…Ø«Ø§Ù„: 0660 xx xx xx / 029 xx xx xx"/>
+                            </VBox>
+
+                            <!-- Row 2: RC & NIF -->
+                            <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="2">
+                                <Label text="Ø±Ù‚Ù… Ø§Ù„Ø³Ø¬Ù„ Ø§Ù„ØªØ¬Ø§Ø±ÙŠ (RC)" style="-fx-font-size: 12px; -fx-text-fill: #475569; -fx-font-weight: bold;"/>
+                                <TextField fx:id="txtStoreRc" promptText="Ù…Ø«Ø§Ù„: 47/00-1234567B18"/>
+                            </VBox>
+                            <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                <Label text="Ø§Ù„Ø±Ù‚Ù… Ø§Ù„Ø¬Ø¨Ø§Ø¦ÙŠ (NIF)" style="-fx-font-size: 12px; -fx-text-fill: #475569; -fx-font-weight: bold;"/>
+                                <TextField fx:id="txtStoreTaxId" promptText="Ù…Ø«Ø§Ù„: 001847012345678"/>
+                            </VBox>
+
+                            <!-- Row 3: NIS & AI -->
+                            <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="3">
+                                <Label text="Ø±Ù‚Ù… Ø§Ù„ØªØ¹Ø±ÙŠÙ Ø§Ù„Ø¥Ø­ØµØ§Ø¦ÙŠ (NIS)" style="-fx-font-size: 12px; -fx-text-fill: #475569; -fx-font-weight: bold;"/>
+                                <TextField fx:id="txtStoreNis" promptText="Ù…Ø«Ø§Ù„: 001847012345678"/>
+                            </VBox>
+                            <VBox spacing="5" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                                <Label text="Ø±Ù‚Ù… Ø§Ù„Ù…Ø§Ø¯Ø© Ø§Ù„Ø¬Ø¨Ø§Ø¦ÙŠØ© (AI)" style="-fx-font-size: 12px; -fx-text-fill: #475569; -fx-font-weight: bold;"/>
+                                <TextField fx:id="txtStoreAi" promptText="Ù…Ø«Ø§Ù„: 47011234567"/>
+                            </VBox>
+
+                            <!-- Row 4: Bank / CCP info (Span 2 cols) -->
+                            <VBox spacing="5" GridPane.columnIndex="0" GridPane.rowIndex="4" GridPane.columnSpan="2">
+                                <Label text="Ø§Ù„Ø­Ø³Ø§Ø¨ Ø§Ù„Ø¨Ù†ÙƒÙŠ Ø£Ùˆ Ø±Ù‚Ù… Ø§Ù„Ø­Ø³Ø§Ø¨ Ø§Ù„Ø¨Ø±ÙŠØ¯ÙŠ Ø§Ù„Ø¬Ø§Ø±ÙŠ (RIB / CCP)" style="-fx-font-size: 12px; -fx-text-fill: #475569; -fx-font-weight: bold;"/>
+                                <TextField fx:id="txtStoreBankDetails" promptText="Ù…Ø«Ø§Ù„: BNA: 001 00234 1234567890 12 / CCP: 1234567 ClÃ© 89"/>
+                            </VBox>
+                        </GridPane>
+                    </VBox>
+
+                    <!-- 3. Ø§Ù„ØªØ°ÙŠÙŠÙ„ ÙˆØ§Ù„Ù…Ù„Ø§Ø­Ø¸Ø§Øª Ø§Ù„Ù‚Ø§Ù†ÙˆÙ†ÙŠØ© Ù„Ù„ÙÙˆØ§ØªÙŠØ± -->
+                    <VBox spacing="8" style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 16;">
+                        <Label text="ðŸ“  Ø´Ø±ÙˆØ· Ø§Ù„Ø¨ÙŠØ¹ ÙˆØ§Ù„ØªØ°ÙŠÙŠÙ„ Ø§Ù„Ù‚Ø§Ù†ÙˆÙ†ÙŠ Ù„Ù„ÙÙˆØ§ØªÙŠØ± ÙˆØ§Ù„ÙˆØµÙˆÙ„Ø§Øª" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+                        <TextArea fx:id="txtReceiptFooter" prefRowCount="3" promptText="Ø´ÙƒØ±Ø§Ù‹ Ù„Ø«Ù‚ØªÙƒÙ… â€” Ø§Ù„Ø¨Ø¶Ø§Ø¹Ø© Ø§Ù„Ù…Ø¨Ø§Ø¹Ø© ØªØ³ØªØ¨Ø¯Ù„ Ø®Ù„Ø§Ù„ 14 ÙŠÙˆÙ…Ø§Ù‹ Ù…Ø¹ Ø¥Ø­Ø¶Ø§Ø± Ø§Ù„ÙØ§ØªÙˆØ±Ø© Ø§Ù„Ø£ØµÙ„ÙŠØ©."/>
+                    </VBox>
+
+                    <!-- 4. Ø§Ù„Ù…Ø¹Ø§ÙŠÙ†Ø© ÙˆØ§Ù„Ù…ØµÙ…Ù… Ø§Ù„Ù…Ø±Ø¦ÙŠ -->
+                    <HBox spacing="12" alignment="CENTER_LEFT" style="-fx-padding: 4 0;">
+                        <Button fx:id="btnPreviewSampleInvoice" text="ðŸ‘  Ù…Ø¹Ø§ÙŠÙ†Ø© Ù†Ù…ÙˆØ°Ø¬ Ø§Ù„ÙØ§ØªÙˆØ±Ø© (A4)" onAction="#handlePreviewSampleInvoice"
+                                style="-fx-background-color: #0284C7; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 18; -fx-background-radius: 6; -fx-cursor: hand;"/>
+                        <Button fx:id="btnPreviewSampleThermal" text="ðŸ§¾  Ù…Ø¹Ø§ÙŠÙ†Ø© Ù†Ù…ÙˆØ°Ø¬ Ø§Ù„ØªØ°ÙƒØ±Ø© (80mm)" onAction="#handlePreviewSampleThermal"
+                                style="-fx-background-color: #059669; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 18; -fx-background-radius: 6; -fx-cursor: hand;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="btnOpenVisualEditor" text="ðŸŽ¨  ÙØªØ­ Ù…ØµÙ…Ù… Ø§Ù„ÙÙˆØ§ØªÙŠØ± ÙˆØ§Ù„Ø¶Ù…Ø§Ù† Ø§Ù„Ù…Ø±Ø¦ÙŠ" onAction="#handleOpenVisualEditor"
+                                style="-fx-background-color: #F1F5F9; -fx-border-color: #CBD5E1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-text-fill: #334155; -fx-font-weight: bold; -fx-padding: 8 16; -fx-cursor: hand;"/>
+                    </HBox>
+                </VBox>
+            </ScrollPane>
+        </Tab>
+
+        <Tab text="ðŸ’µ  Ø§Ù„Ø¨ÙŠØ¹ ÙˆØ§Ù„Ø¹Ù…Ù„Ø©">
+            <ScrollPane fitToWidth="true" style="-fx-background: white; -fx-border-width: 0;">
+                <VBox spacing="14" style="-fx-padding: 24;">
+                    <Label text="Ù‚ÙˆØ§Ø¹Ø¯ Ø§Ù„Ø¨ÙŠØ¹ØŒ Ø§Ù„Ø¶Ø±ÙŠØ¨Ø©ØŒ Ø§Ù„ÙÙˆØ§ØªÙŠØ±ØŒ ÙˆØ§Ù„Ø¥Ø±Ø¬Ø§Ø¹" style="-fx-text-fill: #64748B; -fx-font-size: 13px;"/>
+                    <Separator/>
+                    <HBox spacing="16">
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Ø±Ù…Ø² Ø§Ù„Ø¹Ù…Ù„Ø©" style="-fx-font-size: 12px; -fx-text-fill: #475569; -fx-font-weight: bold;"/>
+                            <TextField fx:id="txtCurrency" promptText="DZD"/>
+                        </VBox>
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Ø±Ù…Ø² Ù…Ø®ØªØµØ±" style="-fx-font-size: 12px; -fx-text-fill: #475569; -fx-font-weight: bold;"/>
+                            <TextField fx:id="txtCurrencySymbol" promptText="Ø¯Ø¬"/>
+                        </VBox>
+                    </HBox>
+                    <HBox spacing="16">
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Ø¨Ø§Ø¯Ø¦Ø© Ø±Ù‚Ù… Ø§Ù„ÙØ§ØªÙˆØ±Ø©" style="-fx-font-size: 12px; -fx-text-fill: #475569; -fx-font-weight: bold;"/>
+                            <TextField fx:id="txtInvoicePrefix" promptText="INV"/>
+                        </VBox>
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Ù†Ø³Ø¨Ø© Ø§Ù„Ø¶Ø±ÙŠØ¨Ø© Ø§Ù„Ø§ÙØªØ±Ø§Ø¶ÙŠØ© (%)" style="-fx-font-size: 12px; -fx-text-fill: #475569; -fx-font-weight: bold;"/>
+                            <TextField fx:id="txtDefaultVatRate" promptText="19"/>
+                        </VBox>
+                    </HBox>
+                    <VBox spacing="6">
+                        <Label text="Ù…Ø¯Ø© Ø§Ù„Ø¥Ø±Ø¬Ø§Ø¹ (Ø¨Ø§Ù„Ø£ÙŠØ§Ù…)" style="-fx-font-size: 12px; -fx-text-fill: #475569; -fx-font-weight: bold;"/>
+                        <TextField fx:id="txtReturnWindowDays" promptText="7"/>
+                    </VBox>
+                </VBox>
+            </ScrollPane>
+        </Tab>
+
+        <Tab fx:id="tabCreditSettings" text="ðŸ’³  Ø§Ù„Ø§Ø¦ØªÙ…Ø§Ù† ÙˆØ§Ù„ØªÙ‚Ø³ÙŠØ· ÙˆCCP">
+            <ScrollPane fitToWidth="true" style="-fx-background: white; -fx-border-width: 0;">
+                <VBox spacing="18" style="-fx-padding: 24;">
+                    <HBox alignment="CENTER_LEFT" spacing="12">
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª Ø§Ù„Ø§Ø¦ØªÙ…Ø§Ù† ÙˆÙ†Ø³Ø¨ Ø§Ù„ØªÙ‚Ø³ÙŠØ· ÙˆØ§Ù„Ø­Ø³Ø§Ø¨ Ø§Ù„Ø¨Ø±ÙŠØ¯ÙŠ CCP" 
+                                   style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+                            <Label text="ØªØ­Ø¯Ø¯ Ù‡Ø°Ù‡ Ø§Ù„ØµÙØ­Ø© Ù†Ø³Ø¨ Ø§Ù„ØªÙ‚Ø³ÙŠØ· Ø§Ù„Ù…Ø¹ØªÙ…Ø¯Ø© Ù„ÙƒÙ„ Ù…Ø¯Ø© (3ØŒ 6ØŒ 12ØŒ 24 Ø´Ù‡Ø±Ø§Ù‹) ÙˆØ¨ÙŠØ§Ù†Ø§Øª Ø§Ù„Ø­Ø³Ø§Ø¨ Ø§Ù„Ø¨Ø±ÙŠØ¯ÙŠ Ø§Ù„Ø¬Ø§Ø±ÙŠ Ù„ØªÙ„Ù‚ÙŠ Ø§Ù„ØªØ­ÙˆÙŠÙ„Ø§Øª." 
+                                   style="-fx-text-fill: #64748B; -fx-font-size: 13px;"/>
+                        </VBox>
+                    </HBox>
+                    <Separator/>
+
+                    <!-- Section 1: Duration Rates & Calculation Rule -->
+                    <Label text="ðŸ“Š Ù†Ø³Ø¨ Ø§Ù„ØªÙ‚Ø³ÙŠØ· Ø§Ù„Ù…Ø¹ØªÙ…Ø¯Ø© Ø­Ø³Ø¨ Ø§Ù„Ù…Ø¯Ø© Ø§Ù„Ø²Ù…Ù†ÙŠØ©" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0F172A;"/>
+
+                    <HBox spacing="16" alignment="CENTER_LEFT" style="-fx-background-color: #F8FAFC; -fx-padding: 14 16; -fx-background-radius: 8; -fx-border-color: #E2E8F0; -fx-border-radius: 8;">
+                        <VBox spacing="6" prefWidth="180">
+                            <Label text="Ù†Ø³Ø¨Ø© 3 Ø£Ø´Ù‡Ø± (%) [Ø§Ù„Ø£Ø³Ø§Ø³] *" style="-fx-font-size: 12px; -fx-text-fill: #1E293B; -fx-font-weight: bold;"/>
+                            <TextField fx:id="txtRate3m" promptText="5.0"/>
+                        </VBox>
+                        <VBox spacing="6" prefWidth="220">
+                            <Label text="Ù‚Ø§Ø¹Ø¯Ø© Ø§Ø­ØªØ³Ø§Ø¨ Ù…Ø¯Ø¯ 6ØŒ 12ØŒ 24 Ø´Ù‡Ø±Ø§Ù‹" style="-fx-font-size: 12px; -fx-text-fill: #1E293B; -fx-font-weight: bold;"/>
+                            <ComboBox fx:id="cbCalculationRule" maxWidth="Infinity"/>
+                        </VBox>
+                        <VBox spacing="6" alignment="BOTTOM_CENTER">
+                            <Button fx:id="btnRecalculateRates" text="âš¡ Ø§Ø­ØªØ³Ø§Ø¨ Ø§Ù„Ù†Ø³Ø¨ ØªÙ„Ù‚Ø§Ø¦ÙŠØ§Ù‹" onAction="#handleRecalculateRates"
+                                    style="-fx-background-color: #1E6BFF; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 7 14; -fx-background-radius: 6; -fx-cursor: hand; -fx-font-size: 12px;"/>
+                        </VBox>
+                    </HBox>
+
+                    <!-- Resulting Rates Grid -->
+                    <GridPane hgap="16" vgap="10">
+                        <columnConstraints>
+                            <ColumnConstraints hgrow="ALWAYS" percentWidth="33.3"/>
+                            <ColumnConstraints hgrow="ALWAYS" percentWidth="33.3"/>
+                            <ColumnConstraints hgrow="ALWAYS" percentWidth="33.3"/>
+                        </columnConstraints>
+
+                        <VBox spacing="6" GridPane.columnIndex="0">
+                            <Label text="Ù†Ø³Ø¨Ø© Ù…Ø¯Ø© 6 Ø£Ø´Ù‡Ø± (%)" style="-fx-font-size: 12px; -fx-text-fill: #475569; -fx-font-weight: bold;"/>
+                            <TextField fx:id="txtRate6m" promptText="8.0"/>
+                        </VBox>
+                        <VBox spacing="6" GridPane.columnIndex="1">
+                            <Label text="Ù†Ø³Ø¨Ø© Ù…Ø¯Ø© 12 Ø´Ù‡Ø±Ø§Ù‹ (%)" style="-fx-font-size: 12px; -fx-text-fill: #475569; -fx-font-weight: bold;"/>
+                            <TextField fx:id="txtRate12m" promptText="15.0"/>
+                        </VBox>
+                        <VBox spacing="6" GridPane.columnIndex="2">
+                            <Label text="Ù†Ø³Ø¨Ø© Ù…Ø¯Ø© 24 Ø´Ù‡Ø±Ø§Ù‹ (%)" style="-fx-font-size: 12px; -fx-text-fill: #475569; -fx-font-weight: bold;"/>
+                            <TextField fx:id="txtRate24m" promptText="25.0"/>
+                        </VBox>
+                    </GridPane>
+
+                    <!-- Preview Card -->
+                    <VBox spacing="6" style="-fx-background-color: #EFF6FF; -fx-border-color: #BFDBFE; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 12 16;">
+                        <Label text="ðŸ’¡ Ù…Ø¹Ø§ÙŠÙ†Ø© Ù…Ø¨Ø§Ø´Ø±Ø© Ù„Ø§Ø­ØªØ³Ø§Ø¨ Ø§Ù„Ø£Ù‚Ø³Ø§Ø·:" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #1D4ED8;"/>
+                        <Label fx:id="lblRatesPreview" text="Ù…Ø«Ø§Ù„: Ù„Ø³Ù„Ø¹Ø© Ù‚ÙŠÙ…ØªÙ‡Ø§ 100,000 Ø¯Ø¬ -> 3 Ø£Ø´Ù‡Ø±: +5% (105,000 Ø¯Ø¬) | 6 Ø£Ø´Ù‡Ø±: +8% (108,000 Ø¯Ø¬) | 12 Ø´Ù‡Ø±Ø§Ù‹: +15% (115,000 Ø¯Ø¬) | 24 Ø´Ù‡Ø±Ø§Ù‹: +25% (125,000 Ø¯Ø¬)" 
+                               style="-fx-font-size: 12px; -fx-text-fill: #1E40AF;"/>
+                    </VBox>
+
+                    <!-- Additional Credit Rules -->
+                    <HBox spacing="16">
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Ø§Ù„Ø­Ø¯ Ø§Ù„Ø£Ø¯Ù†Ù‰ Ù„Ù„Ø¯ÙØ¹Ø© Ø§Ù„Ø£ÙˆÙ„Ù‰ (%)" style="-fx-font-size: 12px; -fx-text-fill: #475569; -fx-font-weight: bold;"/>
+                            <TextField fx:id="txtMinDownPayment" promptText="20"/>
+                        </VBox>
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Ø£ÙŠØ§Ù… Ø§Ù„ØªØ°ÙƒÙŠØ± Ù‚Ø¨Ù„ ØªØ§Ø±ÙŠØ® Ø§Ù„Ø§Ø³ØªØ­Ù‚Ø§Ù‚" style="-fx-font-size: 12px; -fx-text-fill: #475569; -fx-font-weight: bold;"/>
+                            <TextField fx:id="txtReminderDays" promptText="3"/>
+                        </VBox>
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Ù…Ø¯Ø© Ø§Ù„Ø¶Ù…Ø§Ù† Ø§Ù„Ø§ÙØªØ±Ø§Ø¶ÙŠØ© (Ø¨Ø§Ù„Ø£Ø´Ù‡Ø±)" style="-fx-font-size: 12px; -fx-text-fill: #475569; -fx-font-weight: bold;"/>
+                            <TextField fx:id="txtDefaultWarrantyMonths" promptText="12"/>
+                        </VBox>
+                    </HBox>
+
+                    <Separator/>
+
+                    <!-- Section 2: AlgÃ©rie Poste CCP Account Details -->
+                    <Label text="ðŸ“® Ø¨ÙŠØ§Ù†Ø§Øª Ø§Ù„Ø­Ø³Ø§Ø¨ Ø§Ù„Ø¨Ø±ÙŠØ¯ÙŠ Ø§Ù„Ø¬Ø§Ø±ÙŠ CCP (Ø¨Ø±ÙŠØ¯ Ø§Ù„Ø¬Ø²Ø§Ø¦Ø±)" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0F172A;"/>
+                    <Label text="ØªØ¸Ù‡Ø± Ù‡Ø°Ù‡ Ø§Ù„Ù…Ø¹Ù„ÙˆÙ…Ø§Øª Ù„Ù„Ø¹Ù…ÙŠÙ„ Ø¹Ù†Ø¯ Ø§Ø®ØªÙŠØ§Ø± Ø·Ø±ÙŠÙ‚Ø© Ø§Ù„Ø¯ÙØ¹ CCP ÙˆÙÙŠ Ø¥Ø´Ø¹Ø§Ø±Ø§Øª Ø§Ù„ØªØ°ÙƒÙŠØ± ÙˆØªØ·Ø¨ÙŠÙ‚ Ø§Ù„Ù‡Ø§ØªÙ." 
+                           style="-fx-text-fill: #64748B; -fx-font-size: 12px;"/>
+
+                    <GridPane hgap="16" vgap="12" style="-fx-background-color: #F8FAFC; -fx-padding: 16; -fx-background-radius: 8; -fx-border-color: #E2E8F0; -fx-border-radius: 8;">
+                        <columnConstraints>
+                            <ColumnConstraints hgrow="ALWAYS" percentWidth="40"/>
+                            <ColumnConstraints hgrow="ALWAYS" percentWidth="20"/>
+                            <ColumnConstraints hgrow="ALWAYS" percentWidth="40"/>
+                        </columnConstraints>
+
+                        <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                            <Label text="Ø±Ù‚Ù… Ø­Ø³Ø§Ø¨ CCP (NumÃ©ro de compte)" style="-fx-font-size: 12px; -fx-text-fill: #475569; -fx-font-weight: bold;"/>
+                            <TextField fx:id="txtCcpAccount" promptText="Ù…Ø«Ø§Ù„: 0012345678"/>
+                        </VBox>
+
+                        <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                            <Label text="Ø§Ù„Ù…ÙØªØ§Ø­ (ClÃ©)" style="-fx-font-size: 12px; -fx-text-fill: #475569; -fx-font-weight: bold;"/>
+                            <TextField fx:id="txtCcpKey" promptText="Ù…Ø«Ø§Ù„: 99"/>
+                        </VBox>
+
+                        <VBox spacing="6" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                            <Label text="Ø§Ø³Ù… ØµØ§Ø­Ø¨ Ø§Ù„Ø­Ø³Ø§Ø¨ (Titulaire)" style="-fx-font-size: 12px; -fx-text-fill: #475569; -fx-font-weight: bold;"/>
+                            <TextField fx:id="txtCcpHolder" promptText="Ù…Ø«Ø§Ù„: Ù…Ø¤Ø³Ø³Ø© Ø¨ÙŠØªÙƒÙÙ… Ù„Ù„Ø£Ø¬Ù‡Ø²Ø© Ø§Ù„ÙƒÙ‡Ø±ÙˆÙ…Ù†Ø²Ù„ÙŠØ©"/>
+                        </VBox>
+
+                        <VBox spacing="6" GridPane.columnIndex="0" GridPane.columnSpan="3" GridPane.rowIndex="1">
+                            <Label text="Ø±Ù‚Ù… Ø§Ù„Ù‡ÙˆÙŠØ© Ø§Ù„Ø¨Ø±ÙŠØ¯ÙŠØ© Ø§Ù„ÙƒØ§Ù…Ù„ RIP (20 Ø±Ù‚Ù…Ø§Ù‹)" style="-fx-font-size: 12px; -fx-text-fill: #475569; -fx-font-weight: bold;"/>
+                            <TextField fx:id="txtCcpRip" promptText="Ù…Ø«Ø§Ù„: 00799999001234567899"/>
+                        </VBox>
+                    </GridPane>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-background-color: #FEF3C7; -fx-padding: 10 14; -fx-background-radius: 6; -fx-border-color: #FDE68A; -fx-border-radius: 6;">
+                        <Label text="âš ï¸" style="-fx-font-size: 16px;"/>
+                        <Label text="Ù…Ù„Ø§Ø­Ø¸Ø© Ù‡Ø§Ù…Ø©: ØªØ³Ø¬ÙŠÙ„ Ø§Ù„Ø¯ÙØ¹ Ø¹Ø¨Ø± CCP ÙÙŠ Ø§Ù„Ù†Ø¸Ø§Ù… ÙŠØ¯Ø±Ø¬ Ø§Ù„Ø¹Ù…Ù„ÙŠØ© ÙƒÙ€ Â«Ù‚ÙŠØ¯ Ø§Ù„ØªØ­Ù‚Ù‚Â» ÙˆÙ„Ø§ ÙŠÙØ®ØµÙ… Ù…Ù† Ø±ØµÙŠØ¯ Ø§Ù„Ø¹Ù‚Ø¯ Ø¥Ù„Ø§ Ø¨Ø¹Ø¯ Ù…Ø±Ø§Ø¬Ø¹Ø© Ø§Ù„ÙˆØµÙ„ ÙˆØªØ£ÙƒÙŠØ¯ Ø§Ø³ØªÙ„Ø§Ù… Ø§Ù„Ø£Ù…ÙˆØ§Ù„ Ù…Ù† Ù‚Ø¨Ù„ Ù…ÙˆØ¸Ù Ù…Ø®ÙˆÙ„." 
+                               wrapText="true" style="-fx-text-fill: #92400E; -fx-font-size: 12px;"/>
+                    </HBox>
+                </VBox>
+            </ScrollPane>
+        </Tab>
+
+        <Tab text="ðŸ“¦  Ø§Ù„Ù…Ø®Ø²ÙˆÙ† ÙˆØ§Ù„Ù…Ø²Ø§Ù…Ù†Ø©">
+            <ScrollPane fitToWidth="true" style="-fx-background: white; -fx-border-width: 0;">
+                <VBox spacing="14" style="-fx-padding: 24;">
+                    <Label text="Ù‚ÙˆØ§Ø¹Ø¯ Ø§Ù„Ù…Ø®Ø²ÙˆÙ†ØŒ Ø§Ù„ØªÙ†Ø¨ÙŠÙ‡Ø§ØªØŒ ÙˆØ§Ù„Ù†Ø³Ø® Ø§Ù„Ø§Ø­ØªÙŠØ§Ø·ÙŠ" style="-fx-text-fill: #64748B; -fx-font-size: 13px;"/>
+                    <Separator/>
+                    <VBox spacing="6">
+                        <Label text="Ø­Ø¯ Ø§Ù„ØªÙ†Ø¨ÙŠÙ‡ Ù„Ù„Ù…Ø®Ø²ÙˆÙ† Ø§Ù„Ù…Ù†Ø®ÙØ¶" style="-fx-font-size: 12px; -fx-text-fill: #475569; -fx-font-weight: bold;"/>
+                        <TextField fx:id="txtLowStockThreshold" promptText="5"/>
+                    </VBox>
+                    <CheckBox fx:id="chkAllowNegativeStock" text="Ø§Ù„Ø³Ù…Ø§Ø­ Ø¨Ø§Ù„Ù…Ø®Ø²ÙˆÙ† Ø§Ù„Ø³Ø§Ù„Ø¨" style="-fx-font-size: 13px; -fx-text-fill: #475569;"/>
+                    <VBox spacing="6">
+                        <Label text="ÙØªØ±Ø© Ø§Ù„Ù…Ø²Ø§Ù…Ù†Ø© (Ø¨Ø§Ù„Ø¯Ù‚Ø§Ø¦Ù‚)" style="-fx-font-size: 12px; -fx-text-fill: #475569; -fx-font-weight: bold;"/>
+                        <TextField fx:id="txtSyncIntervalMinutes" promptText="15"/>
+                    </VBox>
+                    <CheckBox fx:id="chkAutoBackup" text="ØªÙØ¹ÙŠÙ„ Ø§Ù„Ù†Ø³Ø® Ø§Ù„Ø§Ø­ØªÙŠØ§Ø·ÙŠ Ø§Ù„ØªÙ„Ù‚Ø§Ø¦ÙŠ" style="-fx-font-size: 13px; -fx-text-fill: #475569;"/>
+                </VBox>
+            </ScrollPane>
+        </Tab>
+
+        <Tab text="ðŸ–¨  Ø§Ù„Ø·Ø¨Ø§Ø¹Ø©">
+            <ScrollPane fitToWidth="true" style="-fx-background: white; -fx-border-width: 0;">
+                <VBox spacing="16" style="-fx-padding: 24;">
+                    <HBox alignment="CENTER_LEFT" spacing="12">
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª Ø·Ø§Ø¨Ø¹Ø§Øª Ø§Ù„ÙÙˆØ§ØªÙŠØ± ÙˆØ§Ù„Ø¥ÙŠØµØ§Ù„Ø§Øª Ø§Ù„Ø­Ø±Ø§Ø±ÙŠØ©" 
+                                   style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+                            <Label text="ØªØ­Ø¯ÙŠØ¯ Ø§Ù„Ø·Ø§Ø¨Ø¹Ø© Ø§Ù„Ø§ÙØªØ±Ø§Ø¶ÙŠØ©ØŒ Ù†ÙˆØ¹ ÙˆÙ…Ù‚Ø§Ø³ Ø§Ù„ÙˆØ±Ù‚ØŒ Ø®ÙŠØ§Ø±Ø§Øª Ø§Ù„Ø£ØªÙ…ØªØ© ÙˆØ§Ø®ØªØ¨Ø§Ø± Ø§Ù„Ø·Ø¨Ø§Ø¹Ø© Ø§Ù„ÙÙˆØ±ÙŠØ©." 
+                                   style="-fx-text-fill: #64748B; -fx-font-size: 13px;"/>
+                        </VBox>
+                        <Button text="ðŸ–¨ Ø·Ø¨Ø§Ø¹Ø© ÙØ§ØªÙˆØ±Ø© ØªØ¬Ø±ÙŠØ¨ÙŠØ© (Test Print)" onAction="#handleTestPrint"
+                                style="-fx-background-color: #1E6BFF; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 9 18; -fx-background-radius: 8; -fx-cursor: hand; -fx-font-size: 13px;"/>
+                    </HBox>
+                    <Separator/>
+
+                    <!-- Section 1: Printer Selection & Connection -->
+                    <Label text="Ø§Ø®ØªÙŠØ§Ø± Ø§Ù„Ø·Ø§Ø¨Ø¹Ø© ÙˆØ·Ø±ÙŠÙ‚Ø© Ø§Ù„Ø§ØªØµØ§Ù„" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0F172A;"/>
+                    
+                    <HBox spacing="16" alignment="CENTER_LEFT" style="-fx-background-color: #F8FAFC; -fx-padding: 12 16; -fx-background-radius: 8; -fx-border-color: #E2E8F0; -fx-border-radius: 8;">
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Ø§Ù„Ø·Ø§Ø¨Ø¹Ø© Ø§Ù„Ù…Ø­Ø¯Ø¯Ø© ÙÙŠ Ø§Ù„Ù†Ø¸Ø§Ù…" style="-fx-font-size: 12px; -fx-text-fill: #475569; -fx-font-weight: bold;"/>
+                            <HBox spacing="8" alignment="CENTER_LEFT">
+                                <ComboBox fx:id="cmbPrinters" promptText="Ø§Ø®ØªØ± Ø§Ù„Ø·Ø§Ø¨Ø¹Ø© Ù…Ù† Ø§Ù„Ù†Ø¸Ø§Ù…..." maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+                                <Button text="ðŸ”„ ØªØ­Ø¯ÙŠØ«" onAction="#handleRefreshPrinters"
+                                        style="-fx-background-color: white; -fx-border-color: #CBD5E1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 6 12; -fx-cursor: hand; -fx-text-fill: #334155;"/>
+                            </HBox>
+                        </VBox>
+                        <VBox spacing="6" prefWidth="240">
+                            <Label text="Ù†ÙˆØ¹ Ø§Ù„Ø·Ø§Ø¨Ø¹Ø© ÙˆÙ…Ù‚Ø§Ø³ Ø§Ù„ÙˆØ±Ù‚" style="-fx-font-size: 12px; -fx-text-fill: #475569; -fx-font-weight: bold;"/>
+                            <ComboBox fx:id="cmbPrinterType" maxWidth="Infinity"/>
+                        </VBox>
+                    </HBox>
+
+                    <!-- Connection Interface: Local USB vs Wi-Fi Network -->
+                    <VBox spacing="10" style="-fx-background-color: #F1F5F9; -fx-padding: 12 16; -fx-background-radius: 8;">
+                        <Label text="ÙˆØ§Ø¬Ù‡Ø© Ø§Ù„Ø§ØªØµØ§Ù„ Ø¨Ø§Ù„Ø·Ø§Ø¨Ø¹Ø©:" style="-fx-font-weight: bold; -fx-text-fill: #1E293B; -fx-font-size: 13px;"/>
+                        <HBox spacing="20" alignment="CENTER_LEFT">
+                            <RadioButton fx:id="rbPrinterLocal" text="ðŸ–¨ Ø·Ø§Ø¨Ø¹Ø© Ù†Ø¸Ø§Ù… Ù…Ø­Ù„ÙŠØ© / ÙƒØ§Ø¨Ù„ USB (Driver)" selected="true" onAction="#handlePrinterConnChanged"
+                                         style="-fx-font-weight: bold; -fx-text-fill: #0F172A; -fx-cursor: hand;">
+                                <toggleGroup>
+                                    <ToggleGroup fx:id="printerConnGroup"/>
+                                </toggleGroup>
+                            </RadioButton>
+                            <RadioButton fx:id="rbPrinterNetwork" text="ðŸŒ Ø·Ø§Ø¨Ø¹Ø© Ø´Ø¨ÙƒØ© Ù„Ø§Ø³Ù„ÙƒÙŠØ© (LAN / Wi-Fi ESC/POS)" toggleGroup="$printerConnGroup" onAction="#handlePrinterConnChanged"
+                                         style="-fx-font-weight: bold; -fx-text-fill: #0F172A; -fx-cursor: hand;"/>
+                        </HBox>
+
+                        <!-- Network Printer Settings (Hidden by default unless network selected) -->
+                        <HBox fx:id="boxNetworkPrinter" spacing="12" alignment="CENTER_LEFT" visible="false" managed="false"
+                              style="-fx-background-color: white; -fx-padding: 10 14; -fx-background-radius: 6; -fx-border-color: #CBD5E1; -fx-border-radius: 6;">
+                            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                                <Label text="Ø¹Ù†ÙˆØ§Ù† IP Ù„Ø·Ø§Ø¨Ø¹Ø© Ø§Ù„Ø´Ø¨ÙƒØ©" style="-fx-font-size: 11px; -fx-text-fill: #64748B; -fx-font-weight: bold;"/>
+                                <TextField fx:id="txtPrinterIp" promptText="Ù…Ø«Ø§Ù„: 192.168.1.200"/>
+                            </VBox>
+                            <VBox spacing="4" prefWidth="120">
+                                <Label text="Ø§Ù„Ù…Ù†ÙØ° (Port)" style="-fx-font-size: 11px; -fx-text-fill: #64748B; -fx-font-weight: bold;"/>
+                                <TextField fx:id="txtPrinterPort" promptText="9100"/>
+                            </VBox>
+                            <VBox spacing="4" alignment="BOTTOM_CENTER">
+                                <Button text="âš¡ ÙØ­Øµ Ø§ØªØµØ§Ù„ Ø§Ù„Ø´Ø¨ÙƒØ©" onAction="#handleTestNetworkPrinter"
+                                        style="-fx-background-color: #0284C7; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 7 14; -fx-background-radius: 6; -fx-cursor: hand; -fx-font-size: 12px;"/>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Section 2: Automation & Print Options -->
+                    <Label text="Ø®ÙŠØ§Ø±Ø§Øª ÙˆØ£ØªÙ…ØªØ© Ø§Ù„Ø·Ø¨Ø§Ø¹Ø©" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0F172A;"/>
+                    <GridPane hgap="24" vgap="12">
+                        <columnConstraints>
+                            <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                            <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                        </columnConstraints>
+                        
+                        <CheckBox fx:id="chkAutoPrintOnSale" text="Ø·Ø¨Ø§Ø¹Ø© Ø§Ù„ÙØ§ØªÙˆØ±Ø© ØªÙ„Ù‚Ø§Ø¦ÙŠØ§Ù‹ Ø¹Ù†Ø¯ Ø¥ØªÙ…Ø§Ù… Ø¹Ù…Ù„ÙŠØ© Ø§Ù„Ø¨ÙŠØ¹" selected="true"
+                                  style="-fx-font-size: 13px; -fx-text-fill: #334155; -fx-font-weight: bold;"
+                                  GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                        <CheckBox fx:id="chkCutPaper" text="Ù‚Øµ Ø§Ù„ÙˆØ±Ù‚ ØªÙ„Ù‚Ø§Ø¦ÙŠØ§Ù‹ Ø¨Ø¹Ø¯ Ø§Ù„ÙØ§ØªÙˆØ±Ø© (Auto Cut)" selected="true"
+                                  style="-fx-font-size: 13px; -fx-text-fill: #334155;"
+                                  GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                        <CheckBox fx:id="chkOpenCashDrawer" text="ÙØªØ­ Ø¯Ø±Ø¬ Ø§Ù„Ù†Ù‚ÙˆØ¯ ØªÙ„Ù‚Ø§Ø¦ÙŠØ§Ù‹ (Kick Drawer RJ11/12)" selected="true"
+                                  style="-fx-font-size: 13px; -fx-text-fill: #334155;"
+                                  GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                        <HBox spacing="8" alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                            <Label text="Ø¹Ø¯Ø¯ Ø§Ù„Ù†Ø³Ø® Ø§Ù„Ù…Ø·Ø¨ÙˆØ¹Ø©:" style="-fx-font-size: 12px; -fx-text-fill: #475569; -fx-font-weight: bold;"/>
+                            <TextField fx:id="txtPrintCopies" text="1" prefWidth="60"/>
+                        </HBox>
+                    </GridPane>
+
+                    <!-- Section 3: Header & Footer -->
+                    <Separator/>
+                    <Label text="Ù†ØµÙˆØµ Ø§Ù„ÙØ§ØªÙˆØ±Ø© Ø§Ù„Ù…Ø·Ø¨ÙˆØ¹Ø©" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0F172A;"/>
+                    <VBox spacing="6">
+                        <Label text="ØªØ±ÙˆÙŠØ³Ø© Ø§Ù„ÙØ§ØªÙˆØ±Ø© (Ø£Ø¹Ù„Ù‰ Ø§Ù„ÙØ§ØªÙˆØ±Ø©)" style="-fx-font-size: 12px; -fx-text-fill: #475569; -fx-font-weight: bold;"/>
+                        <TextArea fx:id="txtReceiptHeader" prefRowCount="2" promptText="Ù…Ø«Ø§Ù„: Ù…Ø±Ø­Ø¨Ù‹Ø§ Ø¨ÙƒÙ… ÙÙŠ Ù…ØªØ¬Ø±Ù†Ø§"/>
+                    </VBox>
+                    <VBox spacing="6">
+                        <Label text="ØªØ°ÙŠÙŠÙ„ Ø§Ù„ÙØ§ØªÙˆØ±Ø© (Ø£Ø³ÙÙ„ Ø§Ù„ÙØ§ØªÙˆØ±Ø©)" style="-fx-font-size: 12px; -fx-text-fill: #475569; -fx-font-weight: bold;"/>
+                        <TextArea fx:id="txtReceiptFooter" prefRowCount="2" promptText="Ù…Ø«Ø§Ù„: Ø´ÙƒØ±Ù‹Ø§ Ù„ØªØ¹Ø§Ù…Ù„ÙƒÙ… Ù…Ø¹Ù†Ø§ - Ù†Ø±Ø¬Ùˆ Ø§Ù„Ø§Ø­ØªÙØ§Ø¸ Ø¨Ø§Ù„ÙØ§ØªÙˆØ±Ø©"/>
+                    </VBox>
+
+                    <!-- Test Print Status Label -->
+                    <Label fx:id="lblPrintTestStatus" text="" style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
+                </VBox>
+            </ScrollPane>
+        </Tab>
+
+        <Tab text="ðŸ”  Ù‚Ø§Ø±Ø¦ Ø§Ù„Ø¨Ø§Ø±ÙƒÙˆØ¯ (Barcode)">
+            <ScrollPane fitToWidth="true" style="-fx-background: white; -fx-border-width: 0;">
+                <VBox spacing="18" style="-fx-padding: 24;">
+                    <HBox alignment="CENTER_LEFT" spacing="12">
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª ÙˆØ±Ø¨Ø· Ù‚Ø§Ø±Ø¦ Ø§Ù„Ø¨Ø§Ø±ÙƒÙˆØ¯ (Barcode Scanner)" 
+                                   style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+                            <Label text="ØªÙ‡ÙŠØ¦Ø© Ù‚Ø§Ø±Ø¦ Ø§Ù„Ø¨Ø§Ø±ÙƒÙˆØ¯ Ø§Ù„Ø³Ù„ÙƒÙŠ Ø¹Ø¨Ø± USB Ø£Ùˆ Ø§Ù„Ù„Ø§Ø³Ù„ÙƒÙŠ Ø¹Ø¨Ø± Wi-Fi ÙˆØ±Ø¨Ø· Ø§Ù„Ù‡Ø§ØªÙ ÙƒÙ‚Ø§Ø±Ø¦ Ø³Ø±ÙŠØ¹." 
+                                   style="-fx-text-fill: #64748B; -fx-font-size: 13px;"/>
+                        </VBox>
+                    </HBox>
+                    <Separator/>
+
+                    <!-- Section 1: Connection Mode (USB vs Wi-Fi) -->
+                    <Label text="Ø·Ø±ÙŠÙ‚Ø© Ø±Ø¨Ø· Ù‚Ø§Ø±Ø¦ Ø§Ù„Ø¨Ø§Ø±ÙƒÙˆØ¯" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0F172A;"/>
+
+                    <HBox spacing="16" alignment="CENTER_LEFT" 
+                          style="-fx-background-color: #F8FAFC; -fx-padding: 12 16; -fx-background-radius: 8; -fx-border-color: #E2E8F0; -fx-border-radius: 8;">
+                        <Label text="ÙˆØ¶Ø¹ Ø§Ù„Ø§ØªØµØ§Ù„:" style="-fx-font-weight: bold; -fx-text-fill: #1E293B; -fx-font-size: 13px;"/>
+                        <RadioButton fx:id="rbScannerUsb" text="ðŸ”Œ Ø±Ø¨Ø· Ø¹Ø¨Ø± ÙƒØ§Ø¨Ù„ USB Ù…Ø¨Ø§Ø´Ø±" selected="true" onAction="#handleScannerConnModeChanged"
+                                     style="-fx-font-weight: bold; -fx-text-fill: #0F172A; -fx-cursor: hand;">
+                            <toggleGroup>
+                                <ToggleGroup fx:id="scannerConnGroup"/>
+                            </toggleGroup>
+                        </RadioButton>
+                        <RadioButton fx:id="rbScannerWifi" text="ðŸ“¶ Ø±Ø¨Ø· Ù„Ø§Ø³Ù„ÙƒÙŠ Ø¹Ø¨Ø± Ø´Ø¨ÙƒØ© Wi-Fi Ø§Ù„Ù…Ø­Ù„ÙŠØ©" toggleGroup="$scannerConnGroup" onAction="#handleScannerConnModeChanged"
+                                     style="-fx-font-weight: bold; -fx-text-fill: #0F172A; -fx-cursor: hand;"/>
+                    </HBox>
+
+                    <!-- USB Scanner Details -->
+                    <VBox fx:id="boxUsbScannerOptions" spacing="12" 
+                          style="-fx-background-color: #F1F5F9; -fx-padding: 14 18; -fx-background-radius: 8;">
+                        <Label text="Ø®ÙŠØ§Ø±Ø§Øª ÙƒØ§Ø¨Ù„ Ø§Ù„Ù€ USB:" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+                        
+                        <VBox spacing="8">
+                            <RadioButton fx:id="rbUsbHid" text="Ù…Ø­Ø§ÙƒØ§Ø© Ù„ÙˆØ­Ø© Ø§Ù„Ù…ÙØ§ØªÙŠØ­ Ø§Ù„Ù…Ø¨Ø§Ø´Ø±Ø© (USB HID / Keyboard Wedge) [Ø§Ù„Ø§ÙØªØ±Ø§Ø¶ÙŠ Ù„Ù…Ø¹Ø¸Ù… Ø§Ù„Ù‚ÙˆØ§Ø±Ø¦]" selected="true" onAction="#handleScannerUsbTypeChanged"
+                                         style="-fx-font-weight: bold; -fx-text-fill: #334155; -fx-cursor: hand;">
+                                <toggleGroup>
+                                    <ToggleGroup fx:id="scannerUsbTypeGroup"/>
+                                </toggleGroup>
+                            </RadioButton>
+                            <Label text="â€¢ ÙŠØªÙ… Ø¥Ø±Ø³Ø§Ù„ Ø§Ù„Ø¨Ø§Ø±ÙƒÙˆØ¯ Ø§Ù„Ù…Ù‚Ø±ÙˆØ¡ Ù…Ø¨Ø§Ø´Ø±Ø© Ø¥Ù„Ù‰ Ø§Ù„Ø­Ù‚Ù„ Ø§Ù„Ù†Ø´Ø· ÙƒØ£Ù†Ù‡ ÙƒÙØªØ¨ Ø¨Ù„ÙˆØ­Ø© Ø§Ù„Ù…ÙØ§ØªÙŠØ­ Ø¨Ø³Ø±Ø¹Ø© ÙØ§Ø¦Ù‚Ø©." 
+                                   style="-fx-text-fill: #64748B; -fx-font-size: 12px; -fx-padding: 0 0 0 20;"/>
+
+                            <RadioButton fx:id="rbUsbCom" text="Ù…Ù†ÙØ° ØªØ³Ù„Ø³Ù„ÙŠ Ø¸Ø§Ù‡Ø±ÙŠ (Virtual COM Port)" toggleGroup="$scannerUsbTypeGroup" onAction="#handleScannerUsbTypeChanged"
+                                         style="-fx-font-weight: bold; -fx-text-fill: #334155; -fx-cursor: hand;"/>
+                            <HBox fx:id="boxUsbComConfig" spacing="12" alignment="CENTER_LEFT" visible="false" managed="false" style="-fx-padding: 0 0 0 20;">
+                                <Label text="Ø§Ù„Ù…Ù†ÙØ°:" style="-fx-font-size: 12px; -fx-text-fill: #475569;"/>
+                                <ComboBox fx:id="cmbComPort" prefWidth="120"/>
+                                <Label text="Ù…Ø¹Ø¯Ù„ Ø§Ù„Ù†Ù‚Ù„ (Baud Rate):" style="-fx-font-size: 12px; -fx-text-fill: #475569;"/>
+                                <ComboBox fx:id="cmbBaudRate" prefWidth="120"/>
+                            </HBox>
+
+                            <RadioButton fx:id="rbUsbAdb" text="Ø§Ø³ØªØ®Ø¯Ø§Ù… Ù‡Ø§ØªÙ Ø£Ù†Ø¯Ø±ÙˆÙŠØ¯ Ø§Ù„Ù…Ù‚ØªØ±Ù† ÙƒÙ‚Ø§Ø±Ø¦ Ø¨Ø§Ø±ÙƒÙˆØ¯ Ø¹Ø¨Ø± ÙƒØ§Ø¨Ù„ USB (ADB)" toggleGroup="$scannerUsbTypeGroup" onAction="#handleScannerUsbTypeChanged"
+                                         style="-fx-font-weight: bold; -fx-text-fill: #334155; -fx-cursor: hand;"/>
+                            <HBox fx:id="boxUsbAdbConfig" spacing="12" alignment="CENTER_LEFT" visible="false" managed="false" style="-fx-padding: 0 0 0 20;">
+                                <Button text="âš¡ ØªÙØ¹ÙŠÙ„ Ù†ÙÙ‚ USB ADB Ù„Ù„Ù‡Ø§ØªÙ" onAction="#handleEnableUsbForwarding"
+                                        style="-fx-background-color: #0284C7; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 6 14; -fx-background-radius: 6; -fx-cursor: hand; -fx-font-size: 12px;"/>
+                                <Label text="ÙŠÙ…ÙƒÙ‘Ù†Ùƒ Ù…Ù† Ù…Ø³Ø­ Ø§Ù„Ù…Ù†ØªØ¬Ø§Øª Ø¨ÙƒØ§Ù…ÙŠØ±Ø§ Ø§Ù„Ù‡Ø§ØªÙ ÙˆØªÙ…Ø±ÙŠØ±Ù‡Ø§ ÙÙˆØ±ÙŠØ§Ù‹ Ø¥Ù„Ù‰ Ø´Ø§Ø´Ø© Ø§Ù„Ø¨ÙŠØ¹ Ø¨Ø¯ÙˆÙ† Ø±Ø§ÙˆØªØ±." style="-fx-text-fill: #64748B; -fx-font-size: 12px;"/>
+                            </HBox>
+                        </VBox>
+                    </VBox>
+
+                    <!-- Wi-Fi Scanner Details -->
+                    <VBox fx:id="boxWifiScannerOptions" spacing="14" visible="false" managed="false"
+                          style="-fx-background-color: #EFF6FF; -fx-border-color: #BFDBFE; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 14 18;">
+                        <Label text="Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª Ù‚Ø§Ø±Ø¦ Ø§Ù„Ø¨Ø§Ø±ÙƒÙˆØ¯ Ø§Ù„Ù„Ø§Ø³Ù„ÙƒÙŠ Ø¹Ø¨Ø± Wi-Fi:" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1D4ED8;"/>
+                        
+                        <CheckBox fx:id="chkWifiScannerServer" text="ØªÙØ¹ÙŠÙ„ Ø®Ø§Ø¯Ù… Ø§Ø³ØªÙ‚Ø¨Ø§Ù„ Ø§Ù„Ø¨Ø§Ø±ÙƒÙˆØ¯ Ø§Ù„Ù„Ø§Ø³Ù„ÙƒÙŠ ÙÙŠ Ù‡Ø°Ø§ Ø§Ù„Ø¬Ù‡Ø§Ø²" selected="true"
+                                  style="-fx-font-size: 13px; -fx-text-fill: #1E3A8A; -fx-font-weight: bold;"/>
+                        
+                        <HBox spacing="14" alignment="CENTER_LEFT">
+                            <Label text="Ù…Ù†ÙØ° Ø§Ù„Ø§Ø³ØªÙ…Ø§Ø¹ (Listener Port):" style="-fx-font-size: 12px; -fx-text-fill: #475569; -fx-font-weight: bold;"/>
+                            <TextField fx:id="txtWifiScannerPort" text="8088" prefWidth="90"/>
+                            <Label fx:id="lblWifiScannerUrl" text="Ø¹Ù†ÙˆØ§Ù† Ø§Ø³ØªÙ‚Ø¨Ø§Ù„ Ø§Ù„Ø¨Ø§Ø±ÙƒÙˆØ¯: http://10.146.254.241:8088/scan" 
+                                   style="-fx-font-size: 12px; -fx-text-fill: #2563EB; -fx-font-family: 'Almarai'; -fx-font-weight: bold;"/>
+                        </HBox>
+
+                        <Separator/>
+                        <Label text="Ø£Ùˆ Ø±Ø¨Ø· Ù‚Ø§Ø±Ø¦ Ø¨Ø§Ø±ÙƒÙˆØ¯ Ø´Ø¨ÙƒÙŠ Ù…Ø³ØªÙ‚Ù„ (Wireless IP Scanner / Gun):" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #334155;"/>
+                        <HBox spacing="12" alignment="CENTER_LEFT">
+                            <VBox spacing="4" HBox.hgrow="ALWAYS">
+                                <Label text="Ø¹Ù†ÙˆØ§Ù† IP Ø§Ù„Ù‚Ø§Ø±Ø¦ Ø§Ù„Ù„Ø§Ø³Ù„ÙƒÙŠ" style="-fx-font-size: 11px; -fx-text-fill: #64748B; -fx-font-weight: bold;"/>
+                                <TextField fx:id="txtScannerIp" promptText="Ù…Ø«Ø§Ù„: 192.168.1.150"/>
+                            </VBox>
+                            <VBox spacing="4" prefWidth="110">
+                                <Label text="Ø§Ù„Ù…Ù†ÙØ°" style="-fx-font-size: 11px; -fx-text-fill: #64748B; -fx-font-weight: bold;"/>
+                                <TextField fx:id="txtScannerPort" promptText="9100"/>
+                            </VBox>
+                            <VBox spacing="4" alignment="BOTTOM_CENTER">
+                                <Button text="âš¡ ÙØ­Øµ Ø§ØªØµØ§Ù„ Ø§Ù„Ù‚Ø§Ø±Ø¦" onAction="#handleTestNetworkScanner"
+                                        style="-fx-background-color: #2563EB; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 7 14; -fx-background-radius: 6; -fx-cursor: hand; -fx-font-size: 12px;"/>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Section 2: Scanner Behavior -->
+                    <Label text="Ø³Ù„ÙˆÙƒ ÙˆÙ…Ø¹Ø§Ù„Ø¬Ø© Ø§Ù„Ø¨Ø§Ø±ÙƒÙˆØ¯ ÙÙŠ Ø§Ù„Ù†Ø¸Ø§Ù…" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0F172A;"/>
+                    <GridPane hgap="24" vgap="12">
+                        <columnConstraints>
+                            <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                            <ColumnConstraints hgrow="ALWAYS" percentWidth="50"/>
+                        </columnConstraints>
+
+                        <CheckBox fx:id="chkAutoAddToCart" text="Ø¥Ø¶Ø§ÙØ© Ø§Ù„Ù…Ù†ØªØ¬ Ù…Ø¨Ø§Ø´Ø±Ø© Ø¥Ù„Ù‰ Ø³Ù„Ø© Ø§Ù„Ù…Ø¨ÙŠØ¹Ø§Øª Ø¹Ù†Ø¯ Ù‚Ø±Ø§Ø¡Ø© Ø§Ù„Ø¨Ø§Ø±ÙƒÙˆØ¯" selected="true"
+                                  style="-fx-font-size: 13px; -fx-text-fill: #334155; -fx-font-weight: bold;"
+                                  GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                        <CheckBox fx:id="chkBeepOnScan" text="Ø¥ØµØ¯Ø§Ø± ØµÙˆØª ØªÙ†Ø¨ÙŠÙ‡ (Beep) Ø¹Ù†Ø¯ ÙƒÙ„ Ù…Ø³Ø­ Ù†Ø§Ø¬Ø­" selected="true"
+                                  style="-fx-font-size: 13px; -fx-text-fill: #334155;"
+                                  GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                        <HBox spacing="8" alignment="CENTER_LEFT" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                            <Label text="Ø§Ù„Ø±Ù…Ø² Ø§Ù„Ù„Ø§Ø­Ù‚ Ø¨Ø¹Ø¯ Ø§Ù„Ø¨Ø§Ø±ÙƒÙˆØ¯:" style="-fx-font-size: 12px; -fx-text-fill: #475569; -fx-font-weight: bold;"/>
+                            <ComboBox fx:id="cmbScannerSuffix" prefWidth="140"/>
+                        </HBox>
+                        <HBox spacing="8" alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                            <Label text="Ø§Ù„Ø±Ù…Ø² Ø§Ù„Ø¨Ø§Ø¯Ø¦ (Prefix):" style="-fx-font-size: 12px; -fx-text-fill: #475569; -fx-font-weight: bold;"/>
+                            <TextField fx:id="txtScannerPrefix" promptText="Ø§Ø®ØªÙŠØ§Ø±ÙŠ" prefWidth="120"/>
+                        </HBox>
+                    </GridPane>
+
+                    <!-- Section 3: Live Scanner Test Area -->
+                    <Separator/>
+                    <Label text="ØªØ¬Ø±Ø¨Ø© ÙˆØ§Ø®ØªØ¨Ø§Ø± Ù‚Ø§Ø±Ø¦ Ø§Ù„Ø¨Ø§Ø±ÙƒÙˆØ¯ Ø§Ù„ÙÙˆØ±ÙŠ" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #0F172A;"/>
+
+                    <VBox spacing="10" style="-fx-background-color: #F8FAFC; -fx-padding: 16; -fx-border-color: #CBD5E1; -fx-border-radius: 8; -fx-background-radius: 8;">
+                        <HBox spacing="10" alignment="CENTER_LEFT">
+                            <TextField fx:id="txtBarcodeTestInput" promptText="Ø§Ù…Ø³Ø­ Ø¨Ø§Ù„Ù…Ø§Ø³Ø­ Ø§Ù„Ø¶ÙˆØ¦ÙŠ Ù‡Ù†Ø§ Ø£Ùˆ Ø§ÙƒØªØ¨ ÙƒÙˆØ¯ ÙˆØ§Ø¶ØºØ· Enter..."
+                                       onAction="#handleBarcodeTestScan"
+                                       HBox.hgrow="ALWAYS"
+                                       style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-padding: 10 14; -fx-border-color: #94A3B8; -fx-border-radius: 6; -fx-background-radius: 6;"/>
+                            <Button text="âš¡ Ù…Ø³Ø­ ÙƒÙˆØ¯ ØªØ¬Ø±ÙŠØ¨ÙŠ" onAction="#handleSimulateBarcodeScan"
+                                    style="-fx-background-color: #10B981; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 16; -fx-background-radius: 6; -fx-cursor: hand; -fx-font-size: 13px;"/>
+                        </HBox>
+
+                        <!-- Live Scan Feedback Card -->
+                        <HBox fx:id="boxBarcodeTestResult" spacing="20" alignment="CENTER_LEFT" 
+                              style="-fx-background-color: white; -fx-padding: 12 16; -fx-border-color: #E2E8F0; -fx-border-radius: 6; -fx-background-radius: 6;">
+                            <VBox spacing="2">
+                                <Label text="Ø§Ù„ÙƒÙˆØ¯ Ø§Ù„Ù…Ù‚Ø±ÙˆØ¡:" style="-fx-font-size: 11px; -fx-text-fill: #64748B;"/>
+                                <Label fx:id="lblBarcodeTestCode" text="[Ù„Ù… ÙŠØªÙ… Ø§Ù„Ù…Ø³Ø­ Ø¨Ø¹Ø¯]" 
+                                       style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1E293B; -fx-font-family: 'Almarai';"/>
+                            </VBox>
+                            <Separator orientation="VERTICAL"/>
+                            <VBox spacing="2">
+                                <Label text="ØªÙØ§ØµÙŠÙ„ ÙˆØªÙ†Ø³ÙŠÙ‚ Ø§Ù„ÙƒÙˆØ¯:" style="-fx-font-size: 11px; -fx-text-fill: #64748B;"/>
+                                <Label fx:id="lblBarcodeTestDetails" text="â€”" 
+                                       style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #0284C7;"/>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+                </VBox>
+            </ScrollPane>
+        </Tab>
+
+        <Tab text="ðŸ“±  ØªØ·Ø¨ÙŠÙ‚ Ø§Ù„Ù‡Ø§ØªÙ (Companion)">
+            <ScrollPane fitToWidth="true" style="-fx-background: white; -fx-border-width: 0;">
+                <VBox spacing="18" style="-fx-padding: 24;">
+                    <HBox alignment="CENTER_LEFT" spacing="12">
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label text="Ø±Ø¨Ø· ØªØ·Ø¨ÙŠÙ‚ Ø§Ù„Ù‡Ø§ØªÙ Ø£Ù†Ø¯Ø±ÙˆÙŠØ¯ (ElectroMeublePro Companion)" 
+                                   style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+                            <Label text="Ù‚Ù… Ø¨ØªÙˆÙ„ÙŠØ¯ ÙƒÙˆØ¯ QR ÙˆÙ…Ø³Ø­Ù‡ Ø¨ÙƒØ§Ù…ÙŠØ±Ø§ Ù‡Ø§ØªÙÙƒ Ø£Ùˆ Ø¥Ø¯Ø®Ø§Ù„ Ø±Ù…Ø² Ø§Ù„Ø§Ù‚ØªØ±Ø§Ù† Ù„Ù„Ø±Ø¨Ø· Ø§Ù„Ù…Ø¨Ø§Ø´Ø± Ø¹Ø¨Ø± Ø§Ù„Ø´Ø¨ÙƒØ© Ø§Ù„Ù…Ø­Ù„ÙŠØ©." 
+                                   style="-fx-text-fill: #64748B; -fx-font-size: 13px;"/>
+                        </VBox>
+                        <Button text="âš¡ ØªÙˆÙ„ÙŠØ¯ ÙƒÙˆØ¯ QR Ø¬Ø¯ÙŠØ¯" onAction="#handleGeneratePairingCode"
+                                style="-fx-background-color: #10B981; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 18; -fx-background-radius: 8; -fx-cursor: hand; -fx-font-size: 13px;"/>
+                    </HBox>
+                    <Separator/>
+
+                    <!-- Mode Selection: Wi-Fi vs USB -->
+                    <HBox spacing="16" alignment="CENTER_LEFT" 
+                          style="-fx-background-color: #F1F5F9; -fx-padding: 10 16; -fx-background-radius: 8;">
+                        <Label text="Ø·Ø±ÙŠÙ‚Ø© Ø§Ù„Ø±Ø¨Ø·:" style="-fx-font-weight: bold; -fx-text-fill: #1E293B; -fx-font-size: 13px;"/>
+                        <RadioButton fx:id="rbModeWifi" text="ðŸ“¶ Ø¹Ø¨Ø± Ø´Ø¨ÙƒØ© Wi-Fi Ø§Ù„Ù…Ø­Ù„ÙŠØ© (LAN)" selected="true" onAction="#handleModeChanged"
+                                     style="-fx-font-weight: bold; -fx-text-fill: #0F172A; -fx-cursor: hand;">
+                            <toggleGroup>
+                                <ToggleGroup fx:id="connectionModeGroup"/>
+                            </toggleGroup>
+                        </RadioButton>
+                        <RadioButton fx:id="rbModeUsb" text="ðŸ”Œ Ø¹Ø¨Ø± ÙƒØ§Ø¨Ù„ USB Ù…Ø¨Ø§Ø´Ø± (Ø¨Ø¯ÙˆÙ† Ø±Ø§ÙˆØªØ±)" toggleGroup="$connectionModeGroup" onAction="#handleModeChanged"
+                                     style="-fx-font-weight: bold; -fx-text-fill: #0F172A; -fx-cursor: hand;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="btnEnableUsbReverse" text="âš¡ ØªÙØ¹ÙŠÙ„ Ø§ØªØµØ§Ù„ ÙƒØ§Ø¨Ù„ USB (ADB)" onAction="#handleEnableUsbForwarding"
+                                visible="false" managed="false"
+                                style="-fx-background-color: #0284C7; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 6 14; -fx-background-radius: 6; -fx-cursor: hand; -fx-font-size: 12px;"/>
+                    </HBox>
+
+                    <HBox spacing="24" alignment="CENTER_LEFT">
+                        <!-- QR Code Container -->
+                        <VBox alignment="CENTER" spacing="10" 
+                              style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 16; -fx-min-width: 260px; -fx-min-height: 260px;">
+                            <StackPane prefWidth="220" prefHeight="220" style="-fx-background-color: white; -fx-border-color: #CBD5E1; -fx-border-radius: 8; -fx-background-radius: 8;">
+                                <ImageView fx:id="imgPairingQr" fitWidth="200" fitHeight="200" preserveRatio="true"/>
+                                <Label fx:id="lblQrPlaceholder" text="Ø§Ø¶ØºØ· Ø¹Ù„Ù‰ Ø²Ø± Ø§Ù„ØªÙˆÙ„ÙŠØ¯&#10;Ù„Ø¹Ø±Ø¶ ÙƒÙˆØ¯ Ø§Ù„Ù€ QR" 
+                                       textAlignment="CENTER" style="-fx-text-fill: #94A3B8; -fx-font-size: 13px;"/>
+                            </StackPane>
+                        </VBox>
+
+                        <!-- Pairing Details & Manual Codes -->
+                        <VBox spacing="14" HBox.hgrow="ALWAYS">
+                            <VBox spacing="6" style="-fx-background-color: #EFF6FF; -fx-border-color: #BFDBFE; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 14;">
+                                <Label text="Ø±Ù…Ø² Ø§Ù„Ø§Ù‚ØªØ±Ø§Ù† Ø§Ù„ÙŠØ¯ÙˆÙŠ (Pairing Code)" style="-fx-font-size: 12px; -fx-text-fill: #1D4ED8; -fx-font-weight: bold;"/>
+                                <Label fx:id="lblPairingCode" text="------" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #1E40AF; -fx-font-family: 'Almarai';"/>
+                                <Label fx:id="lblPairingExpiry" text="Ø§Ù„ØµÙ„Ø§Ø­ÙŠØ©: Ù„Ù… ÙŠØªÙ… Ø§Ù„ØªÙˆÙ„ÙŠØ¯ Ø¨Ø¹Ø¯" style="-fx-font-size: 12px; -fx-text-fill: #3B82F6;"/>
+                            </VBox>
+
+                            <VBox spacing="6">
+                                <Label text="Ø¹Ù†ÙˆØ§Ù† Ø§Ù„Ø®Ø§Ø¯Ù… Ø§Ù„Ù…Ø­Ù„ÙŠ (Server LAN URL)" style="-fx-font-size: 12px; -fx-text-fill: #475569; -fx-font-weight: bold;"/>
+                                <TextField fx:id="txtServerLanUrl" editable="false" style="-fx-background-color: #F1F5F9; -fx-text-fill: #0F172A; -fx-font-family: 'Almarai'; -fx-font-size: 13px;"/>
+                            </VBox>
+
+                            <Label text="ðŸ’¡ Ù†ØµØ§Ø¦Ø­ Ù„Ù„Ø§ØªØµØ§Ù„ Ø§Ù„Ø³Ù„Ø³:" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #0F172A;"/>
+                            <Label text="1. ØªØ£ÙƒØ¯ Ù…Ù† Ø§ØªØµØ§Ù„ Ù‡Ø§ØªÙÙƒ ÙˆØ§Ù„ÙƒÙ…Ø¨ÙŠÙˆØªØ± Ø¨Ù†ÙØ³ Ø´Ø¨ÙƒØ© Ø§Ù„Ù€ Wi-Fi Ø§Ù„Ù…Ø­Ù„ÙŠØ©.&#10;2. Ø§ÙØªØ­ ØªØ·Ø¨ÙŠÙ‚ ElectroMeublePro Ø¹Ù„Ù‰ Ø§Ù„Ù‡Ø§ØªÙ ÙˆØ§Ø¶ØºØ· Ø¹Ù„Ù‰ Ø£ÙŠÙ‚ÙˆÙ†Ø© Ø§Ù„ÙƒØ§Ù…ÙŠØ±Ø§ Ù„Ù…Ø³Ø­ Ø§Ù„Ù€ QR.&#10;3. Ø¥Ø°Ø§ ÙƒÙ†Øª ØªØ³ØªØ®Ø¯Ù… ÙƒØ§Ø¨Ù„ USBØŒ ÙŠÙ…ÙƒÙ†Ùƒ ÙƒØªØ§Ø¨Ø© Ø±Ù…Ø² Ø§Ù„Ø§Ù‚ØªØ±Ø§Ù† ÙŠØ¯ÙˆÙŠØ§Ù‹." 
+                                   style="-fx-text-fill: #475569; -fx-font-size: 12px; -fx-line-spacing: 4px;"/>
+                        </VBox>
+                    </HBox>
+
+                    <Separator/>
+                    <HBox alignment="CENTER_LEFT" spacing="10">
+                        <Label text="ðŸ“± Ø§Ù„Ø£Ø¬Ù‡Ø²Ø© Ø§Ù„Ù…Ù‚ØªØ±Ù†Ø© Ø¨Ø§Ù„Ù…ØªØ¬Ø±" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="ðŸ”„ ØªØ­Ø¯ÙŠØ« Ø§Ù„Ø£Ø¬Ù‡Ø²Ø©" onAction="#loadDevices"
+                                style="-fx-background-color: white; -fx-border-color: #CBD5E1; -fx-border-radius: 6; -fx-background-radius: 6; -fx-padding: 6 12; -fx-cursor: hand; -fx-text-fill: #475569;"/>
+                    </HBox>
+                    <TableView fx:id="tblPairedDevices" prefHeight="160" style="-fx-background-radius: 8; -fx-border-color: #E2E8F0; -fx-border-radius: 8;">
+                        <columns>
+                            <TableColumn fx:id="colDeviceName" text="Ø§Ø³Ù… Ø§Ù„Ø¬Ù‡Ø§Ø²" prefWidth="180"/>
+                            <TableColumn fx:id="colDeviceModel" text="Ø§Ù„Ù…ÙˆØ¯ÙŠÙ„ / Ø§Ù„Ù†Ø¸Ø§Ù…" prefWidth="150"/>
+                            <TableColumn fx:id="colDeviceUser" text="Ø§Ù„Ù…Ø³ØªØ®Ø¯Ù… Ø§Ù„Ù…Ø±Ø¨ÙˆØ·" prefWidth="150"/>
+                            <TableColumn fx:id="colDeviceLastSeen" text="Ø¢Ø®Ø± Ø¸Ù‡ÙˆØ±" prefWidth="160"/>
+                            <TableColumn fx:id="colDeviceStatus" text="Ø§Ù„Ø­Ø§Ù„Ø©" prefWidth="110"/>
+                            <TableColumn fx:id="colDeviceAction" text="Ø§Ù„Ø¥Ø¬Ø±Ø§Ø¡" prefWidth="100"/>
+                        </columns>
+                        <placeholder>
+                            <Label text="Ù„Ø§ ØªÙˆØ¬Ø¯ Ø£Ø¬Ù‡Ø²Ø© Ù‡Ø§ØªÙ Ù…Ù‚ØªØ±Ù†Ø© Ø­Ø§Ù„ÙŠØ§Ù‹." style="-fx-text-fill: #94A3B8;"/>
+                        </placeholder>
+                    </TableView>
+                </VBox>
+            </ScrollPane>
+        </Tab>
+
+    </TabPane>
+
+    <HBox spacing="12" alignment="CENTER_RIGHT"
+          style="-fx-padding: 12 16; -fx-background-color: #F8FAFC; -fx-background-radius: 12;">
+        <Button text="ðŸ”„ Ø§Ø³ØªØ±Ø¬Ø§Ø¹" onAction="#handleReset"
+                style="-fx-background-color: #FFFFFF; -fx-border-color: #E2E8F0; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 10 22; -fx-text-fill: #475569; -fx-font-weight: bold; -fx-cursor: hand;"/>
+        <Button text="ðŸ’¾ Ø­ÙØ¸ Ø§Ù„Ø¥Ø¹Ø¯Ø§Ø¯Ø§Øª" onAction="#handleSave"
+                style="-fx-background-color: #1E6BFF; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 26; -fx-background-radius: 8; -fx-cursor: hand; -fx-font-size: 13px;"/>
+    </HBox>
+
+</VBox>

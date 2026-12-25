@@ -1,0 +1,1287 @@
+openapi: 3.1.0
+info:
+  title: ElectroFurniture Retail API
+  description: |
+    Complete REST API for ElectroFurniture retail management system.
+    
+    ## Authentication
+    Use Bearer JWT token in Authorization header.
+    Get token via POST /api/v1/auth/login.
+    
+    ## Idempotency
+    For POST/PUT operations on sales and purchases, include Idempotency-Key header.
+    
+    ## Pagination
+    All list endpoints support: ?page=0&size=20&sort=createdAt,desc
+  version: 1.0.0
+  contact:
+    name: ElectroFurniture Support
+
+servers:
+  - url: http://localhost:8080
+    description: Local development
+
+security:
+  - BearerAuth: []
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  
+  schemas:
+    ApiError:
+      type: object
+      properties:
+        type: { type: string }
+        title: { type: string }
+        status: { type: integer }
+        detail: { type: string }
+        instance: { type: string }
+        timestamp: { type: string, format: date-time }
+        errors:
+          type: array
+          items:
+            type: object
+            properties:
+              field: { type: string }
+              message: { type: string }
+              rejectedValue: {}
+    
+    TokenResponse:
+      type: object
+      properties:
+        accessToken: { type: string }
+        refreshToken: { type: string }
+        tokenType: { type: string, default: Bearer }
+        expiresIn: { type: integer }
+        user:
+          type: object
+          properties:
+            id: { type: string, format: uuid }
+            username: { type: string }
+            fullName: { type: string }
+            storeId: { type: string, format: uuid }
+    
+    Product:
+      type: object
+      properties:
+        id: { type: string, format: uuid }
+        sku: { type: string }
+        barcode: { type: string }
+        nameAr: { type: string }
+        nameFr: { type: string }
+        nameEn: { type: string }
+        productType:
+          type: string
+          enum: [APPLIANCE,ELECTRONICS,SMALL_APPLIANCE,FURNITURE,BEDROOM,SOFA,TABLE,CHAIR,WARDROBE,ACCESSORY,BUNDLE,OTHER]
+        purchasePrice: { type: number, format: decimal }
+        retailPrice: { type: number, format: decimal }
+        wholesalePrice: { type: number, format: decimal }
+        taxRate: { type: number }
+        hasSerialNumber: { type: boolean }
+        warrantyMonths: { type: integer }
+        active: { type: boolean }
+        stockAvailable: { type: integer }
+        category:
+          type: object
+          properties:
+            id: { type: string, format: uuid }
+            nameAr: { type: string }
+        brand:
+          type: object
+          properties:
+            id: { type: string, format: uuid }
+            name: { type: string }
+    
+    StockBalance:
+      type: object
+      properties:
+        productId: { type: string, format: uuid }
+        warehouseId: { type: string, format: uuid }
+        quantityPhysical: { type: integer }
+        quantityReserved: { type: integer }
+        quantityAvailable: { type: integer }
+        updatedAt: { type: string, format: date-time }
+    
+    Page:
+      type: object
+      properties:
+        content:
+          type: array
+          items: {}
+        totalElements: { type: integer }
+        totalPages: { type: integer }
+        size: { type: integer }
+        number: { type: integer }
+        first: { type: boolean }
+        last: { type: boolean }
+
+paths:
+  # ── AUTH ────────────────────────────────────────────────
+  /api/v1/auth/login:
+    post:
+      tags: [Authentication]
+      summary: Login
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password, storeId]
+              properties:
+                username: { type: string }
+                password: { type: string, format: password }
+                storeId: { type: string, format: uuid }
+                deviceId: { type: string }
+      responses:
+        200:
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+        401:
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ApiError'
+  
+  /api/v1/auth/refresh:
+    post:
+      tags: [Authentication]
+      summary: Refresh access token
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [refreshToken]
+              properties:
+                refreshToken: { type: string }
+      responses:
+        200:
+          description: New token pair
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenResponse'
+  
+  /api/v1/auth/logout:
+    post:
+      tags: [Authentication]
+      summary: Logout (revoke refresh token)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [refreshToken]
+              properties:
+                refreshToken: { type: string }
+      responses:
+        204: { description: Logged out }
+  
+  /api/v1/auth/me:
+    get:
+      tags: [Authentication]
+      summary: Get current user info
+      responses:
+        200:
+          description: Current user
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TokenResponse/properties/user'
+  
+  # ── SETUP ────────────────────────────────────────────────
+  /api/v1/setup/status:
+    get:
+      tags: [Setup]
+      summary: Check if store is initialized
+      security: []
+      responses:
+        200:
+          description: Initialization status
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  initialized: { type: boolean }
+  
+  /api/v1/setup/initialize:
+    post:
+      tags: [Setup]
+      summary: Initialize store (first time only)
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [storeName, adminUsername, adminPassword, adminFullName]
+              properties:
+                storeName: { type: string }
+                storePhone: { type: string }
+                storeAddress: { type: string }
+                adminUsername: { type: string }
+                adminPassword: { type: string, minLength: 8 }
+                adminFullName: { type: string }
+      responses:
+        200:
+          description: Store initialized
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  storeId: { type: string, format: uuid }
+                  adminUserId: { type: string, format: uuid }
+                  message: { type: string }
+        422:
+          description: Already initialized
+  
+  # ── PRODUCTS ─────────────────────────────────────────────
+  /api/v1/products:
+    get:
+      tags: [Products]
+      summary: Search products
+      parameters:
+        - name: search
+          in: query
+          schema: { type: string }
+          description: Search in name (AR/FR), SKU, barcode
+        - name: page
+          in: query
+          schema: { type: integer, default: 0 }
+        - name: size
+          in: query
+          schema: { type: integer, default: 20 }
+        - name: sort
+          in: query
+          schema: { type: string, default: "nameAr,asc" }
+      responses:
+        200:
+          description: Products page
+          content:
+            application/json:
+              schema:
+                allOf:
+                  - $ref: '#/components/schemas/Page'
+                  - type: object
+                    properties:
+                      content:
+                        type: array
+                        items:
+                          $ref: '#/components/schemas/Product'
+    
+    post:
+      tags: [Products]
+      summary: Create product
+      description: |
+        Requires PRODUCT_CREATE permission.
+        SKU must be unique within the store.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [nameAr, sku, purchasePrice, retailPrice]
+              properties:
+                nameAr: { type: string }
+                nameFr: { type: string }
+                nameEn: { type: string }
+                sku: { type: string }
+                barcode: { type: string }
+                categoryId: { type: string, format: uuid }
+                brandId: { type: string, format: uuid }
+                productType: { type: string }
+                purchasePrice: { type: number, minimum: 0 }
+                retailPrice: { type: number, minimum: 0 }
+                taxRate: { type: number, minimum: 0, maximum: 100 }
+                hasSerialNumber: { type: boolean }
+                warrantyMonths: { type: integer, minimum: 0 }
+      responses:
+        201:
+          description: Product created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+        409:
+          description: Duplicate SKU
+  
+  /api/v1/products/{id}:
+    get:
+      tags: [Products]
+      summary: Get product by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        200:
+          description: Product details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+        404:
+          description: Product not found
+    
+    put:
+      tags: [Products]
+      summary: Update product
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        200:
+          description: Updated product
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+    
+    delete:
+      tags: [Products]
+      summary: Soft delete product
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        204: { description: Deleted }
+  
+  /api/v1/products/barcode/{barcode}:
+    get:
+      tags: [Products]
+      summary: Get product by barcode (for POS scanner)
+      parameters:
+        - name: barcode
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        200:
+          description: Product found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Product'
+        404:
+          description: Not found — open product creation dialog
+  
+  # ── STOCK ─────────────────────────────────────────────
+  /api/v1/stock/{productId}:
+    get:
+      tags: [Inventory]
+      summary: Get stock levels for a product
+      parameters:
+        - name: productId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        200:
+          description: Stock balances per warehouse
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/StockBalance'
+  
+  /api/v1/stock/{productId}/available:
+    get:
+      tags: [Inventory]
+      summary: Get total available quantity
+      parameters:
+        - name: productId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        200:
+          description: Available quantity
+          content:
+            application/json:
+              schema:
+                type: integer
+  
+  /api/v1/stock/adjust:
+    post:
+      tags: [Inventory]
+      summary: Manual stock adjustment
+      description: Requires STOCK_ADJUST permission
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [productId, warehouseId, quantityChange, notes]
+              properties:
+                productId: { type: string, format: uuid }
+                warehouseId: { type: string, format: uuid }
+                quantityChange: { type: integer, description: "Positive=IN, Negative=OUT" }
+                unitCost: { type: number }
+                notes: { type: string }
+      responses:
+        200: { description: Adjustment recorded }
+  
+  /api/v1/stock/low:
+    get:
+      tags: [Inventory]
+      summary: Get low stock products
+      parameters:
+        - name: threshold
+          in: query
+          schema: { type: integer, default: 5 }
+      responses:
+        200:
+          description: Products with stock below threshold
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/StockBalance'
+  
+  /api/v1/warehouses:
+    get:
+      tags: [Inventory]
+      summary: List warehouses
+      responses:
+        200:
+          description: Active warehouses
+    post:
+      tags: [Inventory]
+      summary: Create warehouse
+      responses:
+        201:
+          description: Warehouse created
+
+  /api/v1/stock/transfer:
+    post:
+      tags: [Inventory]
+      summary: Transfer stock between warehouses
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [productId, fromWarehouseId, toWarehouseId, quantity]
+              properties:
+                productId: { type: string, format: uuid }
+                fromWarehouseId: { type: string, format: uuid }
+                toWarehouseId: { type: string, format: uuid }
+                quantity: { type: integer, minimum: 1 }
+                notes: { type: string }
+      responses:
+        200:
+          description: Stock transferred successfully
+
+  /api/v1/stock/movements:
+    get:
+      tags: [Inventory]
+      summary: Get stock movement audit history
+      parameters:
+        - name: productId
+          in: query
+          required: false
+          schema: { type: string, format: uuid }
+      responses:
+        200:
+          description: Paginated stock movements
+
+  # ── APPLIANCE SERIAL NUMBERS ───────────────────────────
+  /api/v1/products/{id}/serials:
+    get:
+      tags: [Products]
+      summary: Get serial numbers for appliance product
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+        - name: status
+          in: query
+          required: false
+          schema: { type: string, enum: [IN_STOCK, SOLD, RETURNED, DAMAGED, RESERVED] }
+      responses:
+        200:
+          description: Serial numbers list
+    post:
+      tags: [Products]
+      summary: Register serial numbers in batch
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [serialNumbers]
+              properties:
+                serialNumbers:
+                  type: array
+                  items: { type: string }
+      responses:
+        201:
+          description: Serials registered
+
+  /api/v1/serials/{serialNumber}:
+    get:
+      tags: [Products]
+      summary: Lookup serial number details (warranty, status, product)
+      parameters:
+        - name: serialNumber
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        200:
+          description: Serial number details
+        404:
+          description: Serial number not found
+
+  # ── CATEGORIES ─────────────────────────────────────────
+  /api/v1/categories:
+    get:
+      tags: [Products]
+      summary: List categories
+    post:
+      tags: [Products]
+      summary: Create category
+
+  /api/v1/brands:
+    get:
+      tags: [Products]
+      summary: List brands
+    post:
+      tags: [Products]
+      summary: Create brand
+
+  # ── STORE MANAGEMENT (Phase 1) ─────────────────────────
+  /api/v1/store/me:
+    get:
+      tags: [Store]
+      summary: Get current store profile
+      responses:
+        200: { description: Store profile }
+    put:
+      tags: [Store]
+      summary: Update store profile & settings
+      responses:
+        200: { description: Store updated }
+
+  # ── AUDIT LOGS (Phase 1) ───────────────────────────────
+  /api/v1/audit-logs:
+    get:
+      tags: [Audit]
+      summary: Query system audit logs
+      responses:
+        200: { description: Paginated audit logs }
+
+  # ── USERS & ROLES (Phase 1) ────────────────────────────
+  /api/v1/users:
+    get:
+      tags: [Users]
+      summary: List users in store
+      description: Requires USER_VIEW permission
+    post:
+      tags: [Users]
+      summary: Create user
+      description: Requires USER_CREATE permission
+
+  /api/v1/users/{id}/password:
+    put:
+      tags: [Users]
+      summary: Change own password
+      responses:
+        200: { description: Password changed }
+
+  /api/v1/users/{id}/reset-password:
+    put:
+      tags: [Users]
+      summary: Administrative password reset
+      responses:
+        200: { description: Password reset }
+
+  /api/v1/roles:
+    get:
+      tags: [Users]
+      summary: List roles
+    post:
+      tags: [Users]
+      summary: Create role
+      description: Requires ROLE_MANAGE permission
+
+  # ── CUSTOMERS & CRM (Phase 3) ──────────────────────────
+  /api/v1/customers:
+    get:
+      tags: [Customers]
+      summary: Search and paginate customers
+      responses:
+        200: { description: Paginated customers }
+    post:
+      tags: [Customers]
+      summary: Create customer profile with credit limit
+      responses:
+        201: { description: Customer created }
+
+  /api/v1/customers/{id}:
+    get:
+      tags: [Customers]
+      summary: Get customer by ID
+      responses:
+        200: { description: Customer details }
+    put:
+      tags: [Customers]
+      summary: Update customer
+      responses:
+        200: { description: Customer updated }
+    delete:
+      tags: [Customers]
+      summary: Soft-delete customer
+      responses:
+        204: { description: Customer deleted }
+
+  /api/v1/customers/{id}/transactions:
+    get:
+      tags: [Customers]
+      summary: Customer balance ledger & transaction history
+      responses:
+        200: { description: Customer transactions }
+
+  # ── CASH REGISTERS (Phase 3) ───────────────────────────
+  /api/v1/cash/register/open:
+    post:
+      tags: [Cash]
+      summary: Open cash register shift
+      responses:
+        201: { description: Register opened }
+
+  /api/v1/cash/register/current:
+    get:
+      tags: [Cash]
+      summary: Get current active shift for cashier
+      responses:
+        200: { description: Current register }
+
+  /api/v1/cash/register/{id}/close:
+    post:
+      tags: [Cash]
+      summary: Close shift and reconcile cash differences
+      responses:
+        200: { description: Register closed with difference }
+
+  /api/v1/cash/register/{id}/movement:
+    post:
+      tags: [Cash]
+      summary: Drawer cash-in or withdrawal
+      responses:
+        200: { description: Cash movement recorded }
+
+  /api/v1/cash/register/{id}/transactions:
+    get:
+      tags: [Cash]
+      summary: Cash drawer transaction log
+      responses:
+        200: { description: Cash transactions }
+
+  # ── SALES & POS (Phase 3) ──────────────────────────────
+  /api/v1/sales:
+    get:
+      tags: [Sales]
+      summary: Search sales
+      responses:
+        200: { description: Paginated sales }
+    post:
+      tags: [Sales]
+      summary: Create and confirm POS sale (Cash/Installments/Serial tracking)
+      responses:
+        201: { description: Sale confirmed }
+
+  /api/v1/sales/{id}:
+    get:
+      tags: [Sales]
+      summary: Get sale invoice details
+      responses:
+        200: { description: Sale details }
+
+  /api/v1/sales/{id}/void:
+    post:
+      tags: [Sales]
+      summary: Void sale and return inventory / restore serial numbers
+      responses:
+        200: { description: Sale voided }
+
+  # ── INSTALLMENTS (Phase 3) ─────────────────────────────
+  /api/v1/installments/plans/{id}:
+    get:
+      tags: [Installments]
+      summary: Get installment plan and schedule
+      responses:
+        200: { description: Installment plan }
+
+  /api/v1/installments/sales/{saleId}:
+    get:
+      tags: [Installments]
+      summary: Get installment plan by sale
+      responses:
+        200: { description: Installment plan }
+
+  /api/v1/installments/overdue:
+    get:
+      tags: [Installments]
+      summary: List overdue installments
+      responses:
+        200: { description: Overdue installments }
+
+  /api/v1/installments/{installmentId}/pay:
+    post:
+      tags: [Installments]
+      summary: Collect installment payment
+      responses:
+        200: { description: Payment recorded }
+
+  # ── SUPPLIERS (Phase 4) ────────────────────────────────
+  /api/v1/suppliers:
+    get:
+      tags: [Suppliers]
+      summary: Search suppliers with pagination
+      parameters:
+        - name: search
+          in: query
+          schema: { type: string }
+      responses:
+        200: { description: Paginated suppliers }
+    post:
+      tags: [Suppliers]
+      summary: Create new supplier
+      responses:
+        201: { description: Supplier created }
+
+  /api/v1/suppliers/{id}:
+    get:
+      tags: [Suppliers]
+      summary: Get supplier details
+      responses:
+        200: { description: Supplier details }
+    put:
+      tags: [Suppliers]
+      summary: Update supplier details
+      responses:
+        200: { description: Supplier updated }
+    delete:
+      tags: [Suppliers]
+      summary: Soft-delete supplier
+      responses:
+        204: { description: Supplier deleted }
+
+  /api/v1/suppliers/{id}/transactions:
+    get:
+      tags: [Suppliers]
+      summary: Get supplier account statement ledger
+      responses:
+        200: { description: Supplier transaction ledger }
+
+  # ── PURCHASES (Phase 4) ────────────────────────────────
+  /api/v1/purchases:
+    get:
+      tags: [Purchases]
+      summary: Search purchases with filters
+      parameters:
+        - name: supplierId
+          in: query
+          schema: { type: string, format: uuid }
+        - name: status
+          in: query
+          schema: { type: string, enum: [DRAFT, CONFIRMED, PARTIALLY_PAID, PAID, VOID] }
+        - name: startDate
+          in: query
+          schema: { type: string, format: date }
+        - name: endDate
+          in: query
+          schema: { type: string, format: date }
+      responses:
+        200: { description: Paginated purchases }
+    post:
+      tags: [Purchases]
+      summary: Create draft purchase invoice (or confirm immediately)
+      responses:
+        201: { description: Purchase created }
+
+  /api/v1/purchases/{id}:
+    get:
+      tags: [Purchases]
+      summary: Get purchase invoice details with items and landed costs
+      responses:
+        200: { description: Purchase details }
+
+  /api/v1/purchases/{id}/confirm:
+    post:
+      tags: [Purchases]
+      summary: Confirm purchase invoice, increment stock, register serials & update supplier ledger
+      responses:
+        200: { description: Purchase confirmed }
+
+  /api/v1/purchases/{id}/payments:
+    post:
+      tags: [Purchases]
+      summary: Record payment against purchase invoice
+      responses:
+        201: { description: Payment recorded }
+
+  /api/v1/purchases/{id}/void:
+    post:
+      tags: [Purchases]
+      summary: Void purchase invoice and reverse stock movements
+      responses:
+        200: { description: Purchase voided }
+
+  # ── AI INVOICE OCR (Phase 4) ───────────────────────────
+  /api/v1/purchases/ai/scans:
+    get:
+      tags: [AI Invoice OCR]
+      summary: List all AI invoice scans
+      responses:
+        200: { description: Paginated scans }
+    post:
+      tags: [AI Invoice OCR]
+      summary: Upload/Ingest invoice scan image or document
+      responses:
+        201: { description: Scan ingested }
+
+  /api/v1/purchases/ai/scans/{id}:
+    get:
+      tags: [AI Invoice OCR]
+      summary: Get invoice scan details and extracted JSON
+      responses:
+        200: { description: Scan details }
+
+  /api/v1/purchases/ai/scans/{id}/corrections:
+    post:
+      tags: [AI Invoice OCR]
+      summary: Record human correction on extracted field
+      responses:
+        204: { description: Correction recorded }
+
+  /api/v1/purchases/ai/scans/{id}/convert:
+    post:
+      tags: [AI Invoice OCR]
+      summary: Convert AI scan to draft purchase invoice
+      parameters:
+        - name: warehouseId
+          in: query
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        201: { description: Draft purchase created }
+
+  # ── WARRANTIES & SAV (Phase 5) ─────────────────────────
+  /api/v1/warranties:
+    get:
+      tags: [Warranties & SAV]
+      summary: Search warranty certificates with filters
+      responses:
+        200: { description: Paginated warranties }
+    post:
+      tags: [Warranties & SAV]
+      summary: Create warranty certificate
+      responses:
+        201: { description: Warranty created }
+
+  /api/v1/warranties/{id}:
+    get:
+      tags: [Warranties & SAV]
+      summary: Get warranty details and claim history
+      responses:
+        200: { description: Warranty details }
+
+  /api/v1/warranties/check:
+    get:
+      tags: [Warranties & SAV]
+      summary: Quick warranty check by serial number
+      parameters:
+        - name: serialNumber
+          in: query
+          required: true
+          schema: { type: string }
+      responses:
+        200: { description: Warranty validation status and days remaining }
+
+  /api/v1/warranties/{id}/claims:
+    post:
+      tags: [Warranties & SAV]
+      summary: Submit a new SAV repair claim for warranty
+      responses:
+        201: { description: Claim created }
+
+  /api/v1/warranties/claims:
+    get:
+      tags: [Warranties & SAV]
+      summary: Search repair claims
+      responses:
+        200: { description: Paginated claims }
+
+  /api/v1/warranties/claims/{claimId}:
+    get:
+      tags: [Warranties & SAV]
+      summary: Get claim details
+      responses:
+        200: { description: Claim details }
+
+  /api/v1/warranties/claims/{claimId}/status:
+    put:
+      tags: [Warranties & SAV]
+      summary: Update claim repair status (IN_REPAIR, READY, DELIVERED)
+      responses:
+        200: { description: Claim status updated }
+
+  # ── DELIVERIES & LOGISTICS (Phase 5) ───────────────────
+  /api/v1/deliveries:
+    get:
+      tags: [Deliveries & Logistics]
+      summary: Search delivery orders with filters
+      parameters:
+        - name: status
+          in: query
+          schema: { type: string, enum: [PENDING, PREPARING, READY, OUT_FOR_DELIVERY, DELIVERED, FAILED, CANCELLED] }
+        - name: scheduledDate
+          in: query
+          schema: { type: string, format: date }
+      responses:
+        200: { description: Paginated delivery orders }
+    post:
+      tags: [Deliveries & Logistics]
+      summary: Dispatch and create delivery order from sale
+      responses:
+        201: { description: Delivery created }
+
+  /api/v1/deliveries/{id}:
+    get:
+      tags: [Deliveries & Logistics]
+      summary: Get delivery order details, items and status history
+      responses:
+        200: { description: Delivery details }
+
+  /api/v1/deliveries/{id}/status:
+    put:
+      tags: [Deliveries & Logistics]
+      summary: Update delivery status and driver/vehicle
+      responses:
+        200: { description: Status updated }
+
+  /api/v1/deliveries/{id}/complete:
+    post:
+      tags: [Deliveries & Logistics]
+      summary: Complete delivery with recipient signature and proof photo
+      responses:
+        200: { description: Delivery marked DELIVERED }
+
+  # ── EXPENSES & OUTFLOWS (Phase 6) ─────────────────────
+  /api/v1/expenses/categories:
+    get:
+      tags: [Expenses]
+      summary: List all active expense categories
+      responses:
+        200: { description: List of expense categories }
+    post:
+      tags: [Expenses]
+      summary: Create an expense category
+      responses:
+        201: { description: Expense category created }
+
+  /api/v1/expenses:
+    get:
+      tags: [Expenses]
+      summary: Search expenses with filters (category, date range)
+      parameters:
+        - name: categoryId
+          in: query
+          schema: { type: string, format: uuid }
+        - name: startDate
+          in: query
+          schema: { type: string, format: date }
+        - name: endDate
+          in: query
+          schema: { type: string, format: date }
+      responses:
+        200: { description: Paginated expenses }
+    post:
+      tags: [Expenses]
+      summary: Record a new operational expense (auto-deducts from cash drawer if CASH)
+      responses:
+        201: { description: Expense recorded }
+
+  /api/v1/expenses/{id}:
+    get:
+      tags: [Expenses]
+      summary: Get expense details by ID
+      responses:
+        200: { description: Expense details }
+    delete:
+      tags: [Expenses]
+      summary: Soft-delete an expense
+      responses:
+        204: { description: Expense deleted }
+
+  # ── REPORTS & ANALYTICS (Phase 6) ─────────────────────
+  /api/v1/reports/dashboard:
+    get:
+      tags: [Reports & Analytics]
+      summary: Get high-level executive dashboard summary and KPIs
+      responses:
+        200: { description: Executive dashboard summary (Sales, Gross Profit, Expenses, Net Profit, Stock Valuation, Receivables, Payables) }
+
+  /api/v1/reports/profit-loss:
+    get:
+      tags: [Reports & Analytics]
+      summary: Get Profit & Loss (P&L) statement with revenue, COGS, and expense category breakdown
+      parameters:
+        - name: startDate
+          in: query
+          schema: { type: string, format: date }
+        - name: endDate
+          in: query
+          schema: { type: string, format: date }
+      responses:
+        200: { description: Profit and Loss statement }
+
+  /api/v1/reports/inventory-valuation:
+    get:
+      tags: [Reports & Analytics]
+      summary: Get inventory valuation at purchase cost vs retail value with potential profit margin
+      parameters:
+        - name: warehouseId
+          in: query
+          schema: { type: string, format: uuid }
+      responses:
+        200: { description: Inventory valuation and breakdown }
+
+  /api/v1/reports/customer-aging:
+    get:
+      tags: [Reports & Analytics]
+      summary: Get customer receivables aging analysis (current, 31-60, 61-90, 90+ days overdue)
+      responses:
+        200: { description: Customer aging report }
+
+  /api/v1/reports/top-selling:
+    get:
+      tags: [Reports & Analytics]
+      summary: Get top selling products ranked by revenue and profitability
+      parameters:
+        - name: startDate
+          in: query
+          schema: { type: string, format: date }
+        - name: endDate
+          in: query
+          schema: { type: string, format: date }
+        - name: limit
+          in: query
+          schema: { type: integer, default: 10 }
+      responses:
+        200: { description: Top selling products list }
+
+  # ── DEVICES MANAGEMENT (Phase 7) ─────────────────────
+  /api/v1/devices/register:
+    post:
+      tags: [Devices]
+      summary: Register or update POS terminal / scanner device
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [deviceId, deviceName]
+              properties:
+                deviceId: { type: string }
+                deviceName: { type: string }
+                platform: { type: string, enum: [WINDOWS, ANDROID, IOS, WEB_POS, TABLET, SCANNER] }
+      responses:
+        200: { description: Device registered }
+
+  /api/v1/devices:
+    get:
+      tags: [Devices]
+      summary: List all registered devices for store
+      responses:
+        200: { description: List of devices }
+
+  /api/v1/devices/{id}:
+    get:
+      tags: [Devices]
+      summary: Get device details
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        200: { description: Device details }
+    put:
+      tags: [Devices]
+      summary: Update device metadata
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        200: { description: Device updated }
+    delete:
+      tags: [Devices]
+      summary: Deregister and delete a device
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        204: { description: Device deleted }
+
+  /api/v1/devices/{id}/toggle:
+    patch:
+      tags: [Devices]
+      summary: Toggle device active status
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        200: { description: Device status toggled }
+
+  /api/v1/devices/heartbeat:
+    post:
+      tags: [Devices]
+      summary: Update device last seen timestamp
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [deviceId]
+              properties:
+                deviceId: { type: string }
+      responses:
+        204: { description: Heartbeat acknowledged }
+
+  # ── SYSTEM SETTINGS (Phase 7) ─────────────────────────
+  /api/v1/settings:
+    get:
+      tags: [System Settings]
+      summary: Get store configuration and policies
+      responses:
+        200: { description: Store configuration settings }
+    put:
+      tags: [System Settings]
+      summary: Update store configuration and policies (audited)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                currency: { type: string }
+                currencySymbol: { type: string }
+                invoicePrefix: { type: string }
+                receiptHeader: { type: string }
+                receiptFooter: { type: string }
+                defaultVatRate: { type: number }
+                allowNegativeStock: { type: boolean }
+                returnWindowDays: { type: integer }
+                defaultWarrantyMonths: { type: integer }
+                installmentInterestRate: { type: number }
+                lowStockAlertThreshold: { type: integer }
+                offlineSyncIntervalMinutes: { type: integer }
+                autoBackupEnabled: { type: boolean }
+      responses:
+        200: { description: Settings updated }
+
+  # ── OFFLINE SYNC ENGINE (Phase 7) ─────────────────────
+  /api/v1/sync/status:
+    get:
+      tags: [Offline Sync]
+      summary: Check sync server connectivity and server time
+      responses:
+        200: { description: Sync engine status }
+
+  /api/v1/sync/pull:
+    get:
+      tags: [Offline Sync]
+      summary: Pull catalog, stocks, customers and settings for offline cache
+      parameters:
+        - name: since
+          in: query
+          schema: { type: string, format: date-time }
+        - name: warehouseId
+          in: query
+          schema: { type: string, format: uuid }
+      responses:
+        200: { description: Offline dataset bundle }
+
+  /api/v1/sync/push:
+    post:
+      tags: [Offline Sync]
+      summary: Push batch of offline recorded sales and payments
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [sales]
+              properties:
+                deviceId: { type: string }
+                sales:
+                  type: array
+                  items:
+                    type: object
+                    required: [clientReferenceId, warehouseId, items]
+      responses:
+        200: { description: Sync batch results }
+
+  # ── BACKUP & MAINTENANCE (Phase 7) ────────────────────
+  /api/v1/backup/info:
+    get:
+      tags: [Backup]
+      summary: Get backup status, system health, and entity statistics
+      responses:
+        200: { description: Backup metadata }
+
+  /api/v1/backup/export:
+    post:
+      tags: [Backup]
+      summary: Export complete store database manifest in JSON
+      responses:
+        200: { description: Full backup JSON manifest }
+
+
+

@@ -1,0 +1,114 @@
+﻿/* ============================================================
+   ElectroMeuble Pro — Dark Theme Palette
+   ============================================================ */
+
+.root {
+    -color-bg: #060A14;               /* Slate 900 */
+    -color-bg-panel: #0D1424;         /* Slate 800 */
+    -color-bg-card: #0D1424;          /* Slate 800 */
+    -color-bg-hover: #141F38;         /* Slate 700 */
+    -color-border: rgba(255, 255, 255, 0.09);           /* Slate 700 */
+
+    -color-primary: #2563EB;          /* Indigo 500 */
+    -color-primary-hover: #3B82F6;    /* Indigo 600 */
+    -color-success: #10b981;          /* Emerald 500 */
+    -color-success-hover: #059669;    /* Emerald 600 */
+    -color-danger: #ef4444;           /* Rose 500 */
+    -color-danger-hover: #dc2626;     /* Rose 600 */
+
+    -color-text: #FFFFFF;             /* Slate 50 */
+    -color-text-secondary: #E2E8F0;   /* Slate 400 */
+
+    -fx-base: #060A14;
+    -fx-background: #060A14;
+    -fx-control-inner-background: #0D1424;
+}
+
+.main-container {
+    -fx-background-color: -color-bg;
+}
+
+.glass-panel, .card, .stat-card {
+    -fx-background-color: -color-bg-panel;
+    -fx-border-color: -color-border;
+}
+
+.sidebar {
+    -fx-background-color: #090E1C;
+    -fx-border-color: transparent -color-border transparent transparent;
+    -fx-border-width: 0 1px 0 0;
+}
+
+.text-field, .password-field, .combo-box {
+    -fx-background-color: #0f172a;
+    -fx-text-fill: -color-text;
+    -fx-border-color: -color-border;
+}
+
+.label {
+    -fx-text-fill: -color-text;
+}
+
+.table-view {
+    -fx-background-color: -color-bg-panel;
+    -fx-border-color: -color-border;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #0f172a;
+}
+
+.table-view {
+    -fx-background-color: -color-bg-panel;
+}
+
+.table-view .column-header {
+    -fx-background-color: #172033;
+    -fx-border-color: transparent transparent #293548 transparent;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: -color-text-secondary;
+    -fx-font-weight: bold;
+}
+
+.table-view .table-cell {
+    -fx-text-fill: -color-text;
+}
+
+.table-row-cell {
+    -fx-background-color: -color-bg-panel;
+    -fx-text-fill: -color-text;
+    -fx-border-color: transparent transparent #293548 transparent;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #172033;
+}
+
+.table-row-cell:filled:hover {
+    -fx-background-color: #334155;
+}
+
+.table-row-cell:filled:hover .table-cell {
+    -fx-text-fill: #ffffff;
+}
+
+.table-row-cell:filled:selected,
+.table-row-cell:filled:focused:selected {
+    -fx-background-color: #312e81;
+}
+
+.table-row-cell:filled:selected .table-cell,
+.table-row-cell:filled:focused:selected .table-cell {
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 600;
+}
+
+.table-row-cell:filled:selected:hover {
+    -fx-background-color: #3730a3;
+}
+
+.table-row-cell:filled:selected:hover .table-cell {
+    -fx-text-fill: #ffffff;
+}

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.electrofurniture.desktop.ui.pos.PosController"
+            style="-fx-background-color: transparent;">
+
+    <!-- ============ TOP: SEARCH + SELECTORS ============ -->
+    <top>
+        <HBox spacing="14" alignment="CENTER_RIGHT" styleClass="baytkum-card"
+              style="-fx-background-color: white; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 12 18; -fx-margin-bottom: 12;">
+
+            <VBox spacing="2" alignment="CENTER_RIGHT">
+                <Label text="العميل" style="-fx-font-size: 11px; -fx-text-fill: #64748B;"/>
+                <ComboBox fx:id="cbCustomer" prefWidth="220"
+                          style="-fx-background-color: white; -fx-border-color: #E2E8F0; -fx-border-radius: 8; -fx-background-radius: 8;"/>
+            </VBox>
+
+            <VBox spacing="2" alignment="CENTER_RIGHT">
+                <Label text="المستودع" style="-fx-font-size: 11px; -fx-text-fill: #64748B;"/>
+                <ComboBox fx:id="cbWarehouse" prefWidth="160"
+                          style="-fx-background-color: white; -fx-border-color: #E2E8F0; -fx-border-radius: 8; -fx-background-radius: 8;"/>
+            </VBox>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <!-- Barcode and search input -->
+            <VBox spacing="2" alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS" maxWidth="450">
+                <Label text="مسح الباركود أو اسم المنتج" style="-fx-font-size: 11px; -fx-text-fill: #64748B;"/>
+                <HBox alignment="CENTER_RIGHT" spacing="8"
+                      style="-fx-background-color: #F8FAFC; -fx-border-color: #1E6BFF; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 6 12;">
+                    <TextField fx:id="txtSearch" promptText="أدخل الباركود أو ابحث عن المنتج..."
+                               HBox.hgrow="ALWAYS" onAction="#handleBarcodeScan"
+                               style="-fx-background-color: transparent; -fx-border-width: 0; -fx-font-size: 13px;"/>
+                    <Label text="⚡" style="-fx-font-size: 14px; -fx-text-fill: #1E6BFF;"/>
+                </HBox>
+            </VBox>
+
+        </HBox>
+    </top>
+
+    <!-- ============ CENTER: CART (right) | TOTALS (left) ============ -->
+    <center>
+        <SplitPane dividerPositions="0.68" style="-fx-background-color: transparent; -fx-padding: 12 0 0 0;">
+
+            <!-- === CART (right in RTL) === -->
+            <VBox spacing="10" styleClass="baytkum-card"
+                  style="-fx-background-color: white; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 16;">
+                <HBox alignment="CENTER_RIGHT" spacing="10">
+                    <Button text="🗑 مسح السلة" styleClass="action-btn-more" onAction="#handleClearCart"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label text="سلة المبيعات" styleClass="card-title"/>
+                </HBox>
+
+                <TableView fx:id="tableCart" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="colCartRemove" text="إجراء" prefWidth="80"/>
+                        <TableColumn fx:id="colCartSubtotal" text="الإجمالي (دج)" prefWidth="130"/>
+                        <TableColumn fx:id="colCartPrice" text="سعر الوحدة" prefWidth="110"/>
+                        <TableColumn fx:id="colCartQty" text="الكمية" prefWidth="80"/>
+                        <TableColumn fx:id="colCartItem" text="المنتج" prefWidth="250"/>
+                    </columns>
+                    <placeholder>
+                        <Label text="السلة فارغة. قم بمسح باركود المنتج أو البحث لإضافته" style="-fx-text-fill: #64748B;"/>
+                    </placeholder>
+                </TableView>
+            </VBox>
+
+            <!-- === TOTALS (left in RTL) === -->
+            <VBox spacing="14" styleClass="baytkum-card" minWidth="310" prefWidth="340"
+                  style="-fx-background-color: white; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 18;">
+
+                <HBox alignment="CENTER_RIGHT">
+                    <Label text="ملخص الفاتورة والدفع" styleClass="card-title"/>
+                </HBox>
+
+                <VBox spacing="10" style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 14;">
+
+                    <HBox alignment="CENTER_RIGHT">
+                        <Label fx:id="lblSubtotal" text="0.00 دج" style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #1E293B;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="المجموع الفرعي:" style="-fx-text-fill: #64748B;"/>
+                    </HBox>
+
+                    <Separator/>
+
+                    <HBox alignment="CENTER_RIGHT" spacing="8">
+                        <TextField fx:id="txtDiscount" text="0.00" prefWidth="100" alignment="CENTER_RIGHT"
+                                   style="-fx-background-color: white; -fx-border-color: #E2E8F0; -fx-border-radius: 6;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="الخصم (دج):" style="-fx-text-fill: #64748B;"/>
+                    </HBox>
+
+                    <HBox alignment="CENTER_RIGHT" spacing="4">
+                        <Button text="5%" onAction="#handleDiscount5" style="-fx-font-size: 10px; -fx-padding: 2 6; -fx-background-color: white; -fx-border-color: #E2E8F0; -fx-border-radius: 4; -fx-cursor: hand;"/>
+                        <Button text="10%" onAction="#handleDiscount10" style="-fx-font-size: 10px; -fx-padding: 2 6; -fx-background-color: white; -fx-border-color: #E2E8F0; -fx-border-radius: 4; -fx-cursor: hand;"/>
+                        <Button text="15%" onAction="#handleDiscount15" style="-fx-font-size: 10px; -fx-padding: 2 6; -fx-background-color: white; -fx-border-color: #E2E8F0; -fx-border-radius: 4; -fx-cursor: hand;"/>
+                        <Button text="إلغاء الخصم" onAction="#handleDiscountZero" style="-fx-font-size: 10px; -fx-padding: 2 6; -fx-background-color: #FEE2E2; -fx-text-fill: #DC2626; -fx-border-color: #FCA5A5; -fx-border-radius: 4; -fx-cursor: hand;"/>
+                    </HBox>
+
+                    <HBox alignment="CENTER_RIGHT" spacing="8">
+                        <TextField fx:id="txtDeliveryFee" text="0.00" prefWidth="100" alignment="CENTER_RIGHT"
+                                   style="-fx-background-color: white; -fx-border-color: #E2E8F0; -fx-border-radius: 6;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label text="أجور التوصيل والتركيب:" style="-fx-text-fill: #64748B;"/>
+                    </HBox>
+
+                    <Separator/>
+
+                    <VBox spacing="4" alignment="CENTER_RIGHT" style="-fx-padding: 6 0;">
+                        <Label text="المبلغ الإجمالي النهائي" style="-fx-font-size: 11px; -fx-text-fill: #64748B;"/>
+                        <Label fx:id="lblGrandTotal" text="0.00 دج"
+                               style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #1E6BFF;"/>
+                    </VBox>
+
+                </VBox>
+
+                <Region VBox.vgrow="ALWAYS"/>
+
+                <Button fx:id="btnCheckout" text="💳 الدفع وإصدار الفاتورة" maxWidth="Infinity"
+                        styleClass="btn-primary-solid" prefHeight="48" style="-fx-font-size: 15px;"
+                        onAction="#handleCheckout"/>
+
+            </VBox>
+        </SplitPane>
+    </center>
+
+</BorderPane>

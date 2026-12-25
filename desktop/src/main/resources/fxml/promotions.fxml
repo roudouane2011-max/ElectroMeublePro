@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.electrofurniture.desktop.ui.promotions.PromotionsController"
+      spacing="14" style="-fx-background-color: transparent; -fx-padding: 8;" VBox.vgrow="ALWAYS">
+
+    <!-- Toolbar -->
+    <HBox spacing="14" alignment="CENTER_RIGHT"
+          style="-fx-background-color: white; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 14 18; -fx-border-color: #E2E8F0;">
+
+        <Button fx:id="btnAddPromo" text="➕  إنشاء عرض ترويجي"
+                onAction="#handleOpenCreatePromo"
+                style="-fx-background-color: #E11D48; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 20; -fx-background-radius: 8; -fx-cursor: hand;"/>
+
+        <Button fx:id="btnRefresh" text="🔄  تحديث"
+                onAction="#loadData"
+                style="-fx-background-color: #F1F5F9; -fx-text-fill: #475569; -fx-padding: 10 18; -fx-background-radius: 8; -fx-cursor: hand;"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <VBox spacing="2" alignment="CENTER_RIGHT">
+            <Label text="تصفية حسب حالة العرض" style="-fx-font-size: 11px; -fx-text-fill: #64748B;"/>
+            <ComboBox fx:id="cbPromoFilter" prefWidth="180" onAction="#applyFilters"
+                      style="-fx-background-color: white; -fx-border-color: #E2E8F0; -fx-border-radius: 8; -fx-background-radius: 8;"/>
+        </VBox>
+
+        <HBox alignment="CENTER_RIGHT" spacing="6"
+              style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 6 12;">
+            <TextField fx:id="txtSearch" promptText="بحث بالاسم، الباركود أو SKU..."
+                       style="-fx-background-color: transparent; -fx-border-width: 0; -fx-pref-width: 220;"/>
+            <Label text="🔍" style="-fx-text-fill: #94A3B8;"/>
+        </HBox>
+
+    </HBox>
+
+    <!-- KPI Row -->
+    <HBox spacing="12">
+        <VBox styleClass="baytkum-card" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: white; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 14; -fx-border-color: #E2E8F0;">
+            <Label text="إجمالي العروض النشطة" style="-fx-font-size: 11px; -fx-text-fill: #64748B;"/>
+            <Label fx:id="lblActivePromos" text="0" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #E11D48;"/>
+        </VBox>
+        <VBox styleClass="baytkum-card" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: #ECFDF5; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 14; -fx-border-color: #A7F3D0;">
+            <Label text="متوسط نسبة التخفيض" style="-fx-font-size: 11px; -fx-text-fill: #065F46;"/>
+            <Label fx:id="lblAvgDiscount" text="0%" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #059669;"/>
+        </VBox>
+        <VBox styleClass="baytkum-card" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: #E0F2FE; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 14; -fx-border-color: #BAE6FD;">
+            <Label text="عروض تحتاج مراجعة" style="-fx-font-size: 11px; -fx-text-fill: #0369A1;"/>
+            <Label fx:id="lblReviewNeeded" text="0" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #0284C7;"/>
+        </VBox>
+        <VBox styleClass="baytkum-card" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: #EFF6FF; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 14; -fx-border-color: #BFDBFE;">
+            <Label text="إجمالي المنتجات المسجلة" style="-fx-font-size: 11px; -fx-text-fill: #1E40AF;"/>
+            <Label fx:id="lblTotalProducts" text="0" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1E6BFF;"/>
+        </VBox>
+    </HBox>
+
+    <!-- Promotions Table -->
+    <TableView fx:id="tablePromotions" VBox.vgrow="ALWAYS"
+               style="-fx-background-radius: 10; -fx-border-radius: 10; -fx-border-color: #E2E8F0;">
+        <columns>
+            <TableColumn fx:id="colSku" text="SKU" prefWidth="110"/>
+            <TableColumn fx:id="colBarcode" text="الباركود" prefWidth="120"/>
+            <TableColumn fx:id="colName" text="اسم المنتج" prefWidth="220"/>
+            <TableColumn fx:id="colRetailPrice" text="سعر البيع الأصلي" prefWidth="115"/>
+            <TableColumn fx:id="colPromoPrice" text="سعر العرض التخفيضي" prefWidth="130"/>
+            <TableColumn fx:id="colSavings" text="نسبة الخصم والتوفير" prefWidth="170"/>
+            <TableColumn fx:id="colPeriod" text="فترة سريان العرض" prefWidth="180"/>
+            <TableColumn fx:id="colStatus" text="الحالة" prefWidth="110"/>
+            <TableColumn fx:id="colActions" text="الإجراءات" prefWidth="170"/>
+        </columns>
+        <placeholder>
+            <Label text="لا توجد بيانات عروض ترويجية مطابقة للبحث." style="-fx-text-fill: #94A3B8;"/>
+        </placeholder>
+    </TableView>
+
+</VBox>

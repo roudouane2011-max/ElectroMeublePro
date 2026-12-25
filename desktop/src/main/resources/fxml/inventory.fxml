@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.electrofurniture.desktop.ui.inventory.InventoryViewController"
+      spacing="14" style="-fx-background-color: transparent; -fx-padding: 8;">
+
+    <!-- Toolbar -->
+    <HBox spacing="14" alignment="CENTER_RIGHT"
+          style="-fx-background-color: white; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 14 18;">
+
+        <Button fx:id="btnAddProduct" text="➕  إضافة منتج"
+                onAction="#handleAddProduct"
+                style="-fx-background-color: #1E6BFF; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 22; -fx-background-radius: 8; -fx-cursor: hand;"/>
+
+        <Button fx:id="btnRefresh" text="🔄  تحديث"
+                onAction="#loadData"
+                style="-fx-background-color: #F1F5F9; -fx-text-fill: #475569; -fx-padding: 10 18; -fx-background-radius: 8; -fx-cursor: hand;"/>
+
+        <Region HBox.hgrow="ALWAYS"/>
+
+        <VBox spacing="2" alignment="CENTER_RIGHT">
+            <Label text="المستودع" style="-fx-font-size: 11px; -fx-text-fill: #64748B;"/>
+            <ComboBox fx:id="cbWarehouseFilter" prefWidth="160" onAction="#loadData"
+                      style="-fx-background-color: white; -fx-border-color: #E2E8F0; -fx-border-radius: 8; -fx-background-radius: 8;"/>
+        </VBox>
+
+        <VBox spacing="2" alignment="CENTER_RIGHT">
+            <Label text="حالة المخزون" style="-fx-font-size: 11px; -fx-text-fill: #64748B;"/>
+            <ComboBox fx:id="cbStatusFilter" prefWidth="140" onAction="#loadData"
+                      style="-fx-background-color: white; -fx-border-color: #E2E8F0; -fx-border-radius: 8; -fx-background-radius: 8;"/>
+        </VBox>
+
+        <HBox alignment="CENTER_RIGHT" spacing="6"
+              style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 6 12;">
+            <TextField fx:id="txtSearch" promptText="بحث بالاسم أو SKU..." onAction="#loadData"
+                       style="-fx-background-color: transparent; -fx-border-width: 0; -fx-pref-width: 200;"/>
+            <Label text="🔍" style="-fx-text-fill: #94A3B8;"/>
+        </HBox>
+
+    </HBox>
+
+    <!-- KPI row -->
+    <HBox spacing="12">
+        <VBox styleClass="baytkum-card" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: white; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 14;">
+            <Label text="إجمالي المنتجات" style="-fx-font-size: 11px; -fx-text-fill: #64748B;"/>
+            <Label fx:id="lblTotalProducts" text="0" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+        </VBox>
+        <VBox styleClass="baytkum-card" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: #ECFDF5; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 14;">
+            <Label text="مخزون متوفر" style="-fx-font-size: 11px; -fx-text-fill: #065F46;"/>
+            <Label fx:id="lblAvailable" text="0" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #059669;"/>
+        </VBox>
+        <VBox styleClass="baytkum-card" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: #E0F2FE; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 14;">
+            <Label text="مخزون متوسط" style="-fx-font-size: 11px; -fx-text-fill: #0369A1;"/>
+            <Label fx:id="lblMedium" text="0" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #0284C7;"/>
+        </VBox>
+        <VBox styleClass="baytkum-card" HBox.hgrow="ALWAYS"
+              style="-fx-background-color: #FEE2E2; -fx-border-radius: 10; -fx-background-radius: 10; -fx-padding: 14;">
+            <Label text="مخزون منخفض" style="-fx-font-size: 11px; -fx-text-fill: #991B1B;"/>
+            <Label fx:id="lblLow" text="0" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #DC2626;"/>
+        </VBox>
+    </HBox>
+
+    <!-- Products Table -->
+    <VBox styleClass="baytkum-card" VBox.vgrow="ALWAYS"
+          style="-fx-background-color: white; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 16;">
+
+        <TableView fx:id="tableProducts" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colActions"    text="إجراءات"     prefWidth="140"/>
+                <TableColumn fx:id="colLevel"      text="المستوى"     prefWidth="100"/>
+                <TableColumn fx:id="colAvailable"  text="الكمية"      prefWidth="80"/>
+                <TableColumn fx:id="colWarehouse"  text="المستودع"    prefWidth="150"/>
+                <TableColumn fx:id="colCategory"   text="الفئة"       prefWidth="120"/>
+                <TableColumn fx:id="colSku"        text="SKU"         prefWidth="120"/>
+                <TableColumn fx:id="colName"       text="المنتج"      prefWidth="300"/>
+            </columns>
+            <placeholder>
+                <VBox alignment="CENTER" spacing="8" style="-fx-padding: 40;">
+                    <Label text="📦" style="-fx-font-size: 48px; -fx-opacity: 0.3;"/>
+                    <Label text="لا توجد منتجات بعد" style="-fx-text-fill: #64748B; -fx-font-size: 14px;"/>
+                    <Label text="ابدأ بإضافة منتج أول" style="-fx-text-fill: #94A3B8; -fx-font-size: 12px;"/>
+                </VBox>
+            </placeholder>
+        </TableView>
+
+    </VBox>
+
+</VBox>

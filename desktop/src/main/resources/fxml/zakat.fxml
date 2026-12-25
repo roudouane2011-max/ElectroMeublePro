@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.electrofurniture.desktop.ui.zakat.ZakatController"
+            style="-fx-background: transparent; -fx-background-color: transparent; -fx-border-width: 0;">
+    <content>
+        <VBox spacing="18" style="-fx-padding: 20;">
+
+            <VBox spacing="4">
+                <Label text="🕌  حاسبة الزكاة" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+                <Label text="احسب الزكاة على أصولك التجارية (المخزون + الديون) وفق النصاب الشرعي"
+                       style="-fx-font-size: 13px; -fx-text-fill: #64748B;"/>
+            </VBox>
+
+            <HBox spacing="16" alignment="CENTER_LEFT"
+                  styleClass="baytkum-card"
+                  style="-fx-background-color: white; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 16;">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="سعر غرام الذهب اليوم (دج)" style="-fx-font-size: 12px; -fx-text-fill: #64748B;"/>
+                    <TextField fx:id="txtGoldPrice" text="15000" prefHeight="38"
+                               style="-fx-font-size: 15px; -fx-font-weight: bold;"/>
+                </VBox>
+                <Button fx:id="btnCompute" text="🧮  احسب الزكاة" onAction="#handleCompute"
+                        prefHeight="38" style="-fx-background-color: #1E6BFF; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 8; -fx-padding: 0 22; -fx-cursor: hand;"/>
+            </HBox>
+
+            <HBox spacing="16" alignment="CENTER">
+                <VBox styleClass="baytkum-card" HBox.hgrow="ALWAYS"
+                      style="-fx-background-color: white; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 18;">
+                    <Label text="قيمة المخزون (بسعر التكلفة)" style="-fx-font-size: 12px; -fx-text-fill: #64748B;"/>
+                    <Label fx:id="lblStockValue" text="0.00 دج"
+                           style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+                </VBox>
+
+                <VBox styleClass="baytkum-card" HBox.hgrow="ALWAYS"
+                      style="-fx-background-color: white; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 18;">
+                    <Label text="ديون العملاء (مستحقات لك)" style="-fx-font-size: 12px; -fx-text-fill: #64748B;"/>
+                    <Label fx:id="lblReceivables" text="0.00 دج"
+                           style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #10B981;"/>
+                </VBox>
+
+                <VBox styleClass="baytkum-card" HBox.hgrow="ALWAYS"
+                      style="-fx-background-color: white; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 18;">
+                    <Label text="ديون الموردين (مستحقات عليك)" style="-fx-font-size: 12px; -fx-text-fill: #64748B;"/>
+                    <Label fx:id="lblPayables" text="0.00 دج"
+                           style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #DC2626;"/>
+                </VBox>
+            </HBox>
+
+            <VBox styleClass="baytkum-card" spacing="12"
+                  style="-fx-background-color: white; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 20;">
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="الوعاء الزكوي الصافي" style="-fx-font-size: 13px; -fx-text-fill: #64748B;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="lblNetBase" text="0.00 دج"
+                           style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1E6BFF;"/>
+                </HBox>
+                <Separator/>
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="النصاب الشرعي (85 غرام ذهب)" style="-fx-font-size: 13px; -fx-text-fill: #64748B;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="lblNisabThreshold" text="0.00 دج"
+                           style="-fx-font-size: 16px; -fx-text-fill: #1E293B;"/>
+                </HBox>
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="هل بلغ النصاب؟" style="-fx-font-size: 13px; -fx-text-fill: #64748B;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="lblNisabReached" text="لا"
+                           style="-fx-font-size: 15px; -fx-text-fill: #94A3B8;"/>
+                </HBox>
+                <HBox alignment="CENTER_LEFT">
+                    <Label text="نسبة الزكاة" style="-fx-font-size: 13px; -fx-text-fill: #64748B;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="lblRate" text="2.5%"
+                           style="-fx-font-size: 15px; -fx-text-fill: #1E293B;"/>
+                </HBox>
+            </VBox>
+
+            <VBox styleClass="baytkum-card" alignment="CENTER" spacing="8"
+                  style="-fx-background-color: linear-gradient(to bottom right, #EFF6FF, #DBEAFE); -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 26;">
+                <Label text="💰  الزكاة المستحقة" style="-fx-font-size: 15px; -fx-text-fill: #1E40AF; -fx-font-weight: bold;"/>
+                <Label fx:id="lblZakatDue" text="0.00 دج"
+                       style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #1E6BFF;"/>
+                <Label text="أخرجها لمستحقيها من الفقراء والمساكين"
+                       style="-fx-font-size: 11px; -fx-text-fill: #1E40AF; -fx-opacity: 0.75;"/>
+            </VBox>
+
+        </VBox>
+    </content>
+</ScrollPane>

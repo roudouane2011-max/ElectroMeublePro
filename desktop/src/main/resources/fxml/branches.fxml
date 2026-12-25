@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.electrofurniture.desktop.ui.branches.BranchesController"
+      spacing="16" style="-fx-background-color: transparent; -fx-padding: 8;">
+
+    <HBox spacing="12" alignment="CENTER_LEFT">
+        <VBox spacing="3">
+            <Label fx:id="lblOrgName" text="🏢 —"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+            <Label fx:id="lblBranchCount" text="0 فرع"
+                   style="-fx-font-size: 13px; -fx-text-fill: #64748B;"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="➕ فرع جديد" onAction="#handleAddBranch"
+                style="-fx-background-color: #1E6BFF; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 10 22; -fx-background-radius: 8; -fx-cursor: hand;"/>
+        <Button text="🔄 تحديث" onAction="#loadData"
+                style="-fx-background-color: #F1F5F9; -fx-text-fill: #475569; -fx-padding: 10 18; -fx-background-radius: 8; -fx-cursor: hand;"/>
+    </HBox>
+
+    <VBox styleClass="baytkum-card" VBox.vgrow="ALWAYS" spacing="0"
+          style="-fx-background-color: white; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 16;">
+
+        <TableView fx:id="tableBranches" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colActions" text="إجراءات" prefWidth="120"/>
+                <TableColumn fx:id="colUsers" text="المستخدمون" prefWidth="120"/>
+                <TableColumn fx:id="colAddress" text="العنوان" prefWidth="200"/>
+                <TableColumn fx:id="colPhone" text="الهاتف" prefWidth="150"/>
+                <TableColumn fx:id="colName" text="اسم الفرع" prefWidth="200"/>
+                <TableColumn fx:id="colCode" text="الرمز" prefWidth="100"/>
+                <TableColumn fx:id="colMain" text="رئيسي؟" prefWidth="90"/>
+            </columns>
+            <placeholder>
+                <Label text="لا توجد فروع بعد — أضف أول فرع"/>
+            </placeholder>
+        </TableView>
+
+    </VBox>
+
+</VBox>

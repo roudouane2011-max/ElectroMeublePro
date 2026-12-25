@@ -1,0 +1,36 @@
+# TEST-ONLY configuration: local electrofurniture_test database.
+# The credentials below only work against a local dev PostgreSQL
+# (tests are skipped when it is unavailable). Never use them in production.
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/electrofurniture_test
+    username: quincaillerie_app
+    password: DevPassword123!
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    clean-disabled: false
+
+app:
+  jwt:
+    secret: test-jwt-secret-key-that-is-long-enough-for-testing-only-min-32-chars
+    access-token-expiry-ms: 300000
+    refresh-token-expiry-ms: 3600000
+  storage:
+    base-path: ./test-storage
+  licensing:
+    server-url: http://localhost:9999
+    product-code: ELECTRO_FURNITURE
+    grace-period-days: 7
+  cors:
+    allowed-origins: http://localhost:3000
+
+logging:
+  level:
+    com.electrofurniture: INFO
+    org.flywaydb: INFO

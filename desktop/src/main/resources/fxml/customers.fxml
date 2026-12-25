@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.electrofurniture.desktop.ui.customers.CustomerListController"
+      spacing="16" style="-fx-background-color: transparent; -fx-padding: 8;">
+
+    <!-- Header Card with Filters -->
+    <VBox styleClass="baytkum-card" spacing="12"
+          style="-fx-background-color: white; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 14;">
+
+        <HBox spacing="12" alignment="CENTER_LEFT">
+            <Label text="👥  إدارة العملاء" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1E293B;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="➕ عميل جديد" onAction="#handleAddNewCustomer"
+                    style="-fx-background-color: #1E6BFF; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 8 18; -fx-background-radius: 8; -fx-cursor: hand;"/>
+        </HBox>
+
+        <HBox spacing="8" alignment="CENTER_LEFT">
+            <Button fx:id="btnFilterAll" text="الكل" styleClass="tab-nav-btn, tab-nav-btn-active" onAction="#filterAll"/>
+            <Button fx:id="btnFilterCash" text="نقدي" styleClass="tab-nav-btn" onAction="#filterCash"/>
+            <Button fx:id="btnFilterCredit" text="دين" styleClass="tab-nav-btn" onAction="#filterCredit"/>
+            <Button fx:id="btnFilterInstallment" text="تقسيط" styleClass="tab-nav-btn" onAction="#filterInstallment"/>
+
+            <Region HBox.hgrow="ALWAYS"/>
+
+            <HBox spacing="6" alignment="CENTER_RIGHT"
+                  style="-fx-background-color: #F8FAFC; -fx-border-color: #E2E8F0; -fx-border-radius: 8; -fx-background-radius: 8; -fx-padding: 6 12;">
+                <TextField fx:id="txtSearch" promptText="ابحث بالاسم أو الهاتف..."
+                           style="-fx-background-color: transparent; -fx-border-width: 0; -fx-pref-width: 220; -fx-font-size: 13px;"/>
+                <Label text="🔍" style="-fx-font-size: 13px; -fx-text-fill: #94A3B8;"/>
+            </HBox>
+        </HBox>
+    </VBox>
+
+    <!-- Table Card -->
+    <VBox styleClass="baytkum-card" VBox.vgrow="ALWAYS"
+          style="-fx-background-color: white; -fx-border-radius: 12; -fx-background-radius: 12; -fx-padding: 12;">
+
+        <TableView fx:id="tableCustomers" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="colAction" text="إجراءات" prefWidth="220"/>
+                <TableColumn fx:id="colFilePct" text="الملف" prefWidth="80"/>
+                <TableColumn fx:id="colType" text="النوع" prefWidth="90"/>
+                <TableColumn fx:id="colCreditLimit" text="سقف الائتمان" prefWidth="130"/>
+                <TableColumn fx:id="colBalance" text="الرصيد الحالي" prefWidth="130"/>
+                <TableColumn fx:id="colCity" text="الولاية" prefWidth="140"/>
+                <TableColumn fx:id="colPhone" text="الهاتف" prefWidth="140"/>
+                <TableColumn fx:id="colName" text="الاسم" prefWidth="200"/>
+            </columns>
+            <placeholder>
+                <Label text="لا يوجد عملاء مسجلون بعد" style="-fx-text-fill: #94A3B8;"/>
+            </placeholder>
+        </TableView>
+    </VBox>
+
+</VBox>
